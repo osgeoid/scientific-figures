@@ -1,0 +1,73 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: java-relief
+chapter: 19
+kind: map
+question: "What does the land and sea floor around Java look like, and how should relief be coloured and lit?"
+message: "Java's volcanoes stand between a shelf sea a few tens of metres deep to the north and a trench more than 5.6 km deep about 230 to 290 km to the south; the same relief lit from the south-south-east can look inverted."
+caption: >
+  (a) ETOPO1 relief, 1 arc-minute, land in nine classes of ColorBrewer YlOrBr and sea floor in nine classes of
+  Blues, meeting at sea level; hillshade with light from 337.5 degrees (north-north-west) at 45 degrees elevation,
+  vertical exaggeration 10, blended softly into the colours, so the colours on the map are lighter or darker than
+  the colour bars, which show the unshaded classes. The box marks panels b and c. (b, c) Grey hillshade of central
+  Java, vertical exaggeration 3, lit from 337.5 degrees (b) and 157.5 degrees (c). Plate Carree projection;
+  coastline from Natural Earth.
+data:
+  - what: "ETOPO1 Ice Surface relief, 104-117 E, 13-4 S, subset by data/make_relief_java.py"
+    ledger: [L133, L134]
+  - what: "Coastline, Natural Earth"
+    ledger: [L96]
+  - what: "Height and depth percentiles, class shares, trench positions and hillshade ranges, computed in Chapter 19"
+    measured: "Chapter 19, sections 1 and 2"
+decisions:
+  - aspect: form
+    choice: "a shaded relief map of land and sea floor, with two small grey hillshades of the same area lit from opposite directions"
+    why: "Colour gives the height, shading gives the shape; the two small panels show the reason for the light direction instead of only stating it"
+    principles: [D8, D29]
+    ledger: [L68, L69]
+  - aspect: colour
+    choice: "ColorBrewer YlOrBr (9 classes) for land and Blues (9 classes, reversed) for the sea, both lightest at sea level and darker away from it"
+    why: "Height and depth meet at 0 m, a value that means something, so they form the two arms of a diverging scheme; darker means higher on land and deeper at sea; both schemes step monotonically in lightness and are flagged colour-blind safe at every class count; BrBG was not used because this series uses it for rain anomalies, brown for dry"
+    principles: [D17, D16, D13, D19, D15]
+    ledger: [L47, L135]
+  - aspect: classes
+    choice: "land 0, 50, 100, 250, 500, 1000, 1500, 2000, 2500, 3500 m; sea 0, 50, 100, 200, 1000, 2000, 3000, 4000, 5500, 7500 m"
+    why: "Half the land is below about 120 m and a quarter of the sea shallower than 50 m, so the classes start narrow near sea level and widen away from it; the deepest class holds the trench; rounded numbers readers can use"
+    principles: [D24, D22]
+    ledger: [L46, L47]
+  - aspect: shading
+    choice: "light from 337.5 degrees (north-north-west) at 45 degrees elevation, vertical exaggeration 10 on the main map and 3 on the close-ups, cell size in metres from the WGS 84 ellipsoid, soft blend"
+    why: "Light from the north-north-west gave more accurate judgements of landforms than the conventional north-west, and light from the south causes the relief inversion effect; at true scale on 1.8 km cells the shading hardly varies (measured), so the exaggeration is stated"
+    principles: [D29]
+    ledger: [L68, L69]
+  - aspect: legend
+    choice: "two colour bars with equal-width classes and the class breaks as ticks; the depth bar runs downward"
+    why: "Equal-width classes keep the narrow shallow classes findable; depth increasing downward matches the reader's sense of depth"
+    principles: [D25]
+  - aspect: projection
+    choice: "Plate Carree (equirectangular), the same as the earlier maps of Indonesia and Java"
+    why: "Over Indonesia's latitudes the scale and area distortion of the cylindrical projections was measured in Chapter 6 at a few percent, and the maps of the series stay comparable"
+    principles: [D27, D28]
+    ledger: [L66]
+  - aspect: map elements
+    choice: "latitude and longitude labels, 100 km scale bar, north arrow, coastline, place names on white boxes where the background is dark"
+    why: "A map shows where it is and at what scale; names over dark blue need a light ground to stay legible"
+    principles: [D31, D42]
+  - aspect: layout
+    choice: "double column, 180 x 160 mm; the relief map across the top with its colour bars, the two close-ups below; panels lettered"
+    why: "The region is wider than tall; the close-ups are compared side by side at the same size"
+    principles: [D32, D35]
+alternatives:
+  - form: "one continuous colour map across sea level, such as a rainbow or terrain map"
+    why: "Sea level would be no different from any other height, and many such maps change lightness unevenly"
+    principles: [D17, D13]
+  - form: "the same relief lit from the north-west (315 degrees), the long-standing convention"
+    why: "Light from 337.5 degrees did better in the experiment cited"
+    principles: [D29]
+  - form: "a 3D perspective view of Java and the trench"
+    why: "Perspective hides the far side of each volcano and foreshortens the distances that the map shows evenly; left for the end of Part VII to test"
+    principles: [D30]
+colour_maps:
+  - {name: cb-YlOrBr-9, kind: sequential, principles: [D13, D15]}
+  - {name: cb-Blues-9_r, kind: sequential, principles: [D13, D15]}
+  - {name: gray, kind: sequential, principles: [D13, D29]}
+layout: {journal: house, width: double, height_mm: 160}

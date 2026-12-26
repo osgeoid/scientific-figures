@@ -12,6 +12,9 @@ Everything it writes is generated, gitignored and rewritten on each run:
   _translation-status.json    for each translated chapter: current, stale or unstamped
                               (read by assets/translation-status.lua, which adds a notice to stale pages)
   en/sources.qmd, id/...      the sources page, from ledger.md, when that file exists
+
+  en/principles.qmd, id/...   Appendix A, the design principles by theme, from figures/principles.yml, the
+                              ledger and the reasons files in figures/rationale/ (which figures use each one)
 """
 import json
 import os
@@ -136,6 +139,98 @@ def sources_pages(has_ledger: bool) -> None:
                     f"# {title}\n\n{intro}\n\n" + "\n".join(out) + "\n")
 
 
+PRINCIPLES_TEXT = {
+    "en": {
+        "title": "Appendix A: Design principles",
+        "intro": ("Every figure in this tutorial carries a reasons file that names the principle behind each design "
+                  "decision. This page lists the principles by theme, the sources that back them, the chapter that "
+                  "teaches each one, and the figures that apply it. A principle whose sources are all still "
+                  "marked VERIFY in the [source ledger](sources.qmd) is shown as waiting: no figure may rely on it "
+                  "until a source is read."),
+        "counts": "{n} principles; {ready} backed by a cited or measured source; {used} applied in {figs} figures so far.",
+        "cols": "| ID | Principle | Sources | Taught in | Figures |",
+        "chapter": "Chapter {n}", "later": "a later part", "waiting": "waiting for a source",
+        "themes": {"perception": "Perception and form", "colour": "Colour", "classes": "Classes",
+                   "maps": "Maps", "layout": "Type, layout and output", "statistics": "Statistics on the figure"},
+    },
+    "id": {
+        "title": "Lampiran A: Prinsip desain",
+        "intro": ("Setiap gambar dalam tutorial ini memiliki berkas alasan yang menyebutkan prinsip di balik setiap "
+                  "keputusan desain. Halaman ini mendaftar prinsip-prinsip itu per tema, sumber yang mendukungnya, bab "
+                  "yang mengajarkannya, dan gambar yang menerapkannya. Prinsip yang semua sumbernya masih berstatus "
+                  "VERIFY di [buku sumber](sources.qmd) ditandai menunggu. Tabel ini berbahasa Inggris di kedua "
+                  "versi bahasa halaman ini."),
+        "counts": "{n} prinsip; {ready} didukung sumber yang dikutip atau diukur; {used} diterapkan pada {figs} gambar sejauh ini.",
+        "cols": "| ID | Principle | Sources | Taught in | Figures |",
+        "chapter": "Chapter {n}", "later": "a later part", "waiting": "waiting for a source",
+        "themes": {"perception": "Perception and form", "colour": "Colour", "classes": "Classes",
+                   "maps": "Maps", "layout": "Type, layout and output", "statistics": "Statistics on the figure"},
+    },
+}
+
+
+def ledger_status() -> dict:
+    """Ledger ID -> first word of its status (MEASURED, CITED, VERIFY)."""
+    path = ROOT / "ledger.md"
+    if not path.exists():
+        return {}
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.split("|")]
+        if len(cells) > 4 and re.fullmatch(r"L\d+", cells[1]):
+            out[cells[1]] = cells[3].split(" ")[0] if cells[3] else ""
+    return out
+
+
+def principles_pages(chs: list) -> None:
+    """Appendix A from figures/principles.yml, the ledger and figures/rationale/*.yml."""
+    src = ROOT / "figures" / "principles.yml"
+    if not src.exists():
+        for lang in LANGS:
+            (ROOT / lang / "principles.qmd").unlink(missing_ok=True)
+        return
+    principles = yaml.safe_load(src.read_text(encoding="utf-8"))["principles"]
+    status = ledger_status()
+    users = {}                                           # principle -> figure ids that cite it
+    for f in sorted((ROOT / "figures" / "rationale").glob("*.yml")):
+        r = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+        cited = set()
+        for d in (r.get("decisions") or []) + (r.get("alternatives") or []) + (r.get("colour_maps") or []):
+            cited.update(d.get("principles") or [])
+        for p in cited:
+            users.setdefault(p, []).append(r.get("id", f.stem))
+    by_n = {ch["n"]: ch for ch in chs}
+    for lang in LANGS:
+        t = PRINCIPLES_TEXT[lang]
+        ready = sum(any(status.get(l) in ("CITED", "MEASURED") for l in p["ledger"]) for p in principles)
+        figs = sorted({fid for v in users.values() for fid in v})
+        body = [t["counts"].format(n=len(principles), ready=ready, used=len(users), figs=len(figs)), ""]
+        for theme, heading in t["themes"].items():
+            rows = [p for p in principles if p["theme"] == theme]
+            if not rows:
+                continue
+            body += [f"## {heading}", "", t["cols"], "|" + "|".join("-" * w for w in (6, 46, 18, 14, 16)) + "|"]
+            for p in rows:
+                good = [l for l in p["ledger"] if status.get(l) in ("CITED", "MEASURED")]
+                wait = [l for l in p["ledger"] if l not in good]
+                srcs = (f"ledger {', '.join(good)}" if good else t["waiting"]) + \
+                       (f" (VERIFY: {', '.join(wait)})" if wait else "")
+                n = p.get("chapter") or 0
+                if n in by_n:
+                    taught = f"[{t['chapter'].format(n=n)}]({page_for(by_n[n], lang)[3:]})"
+                elif n:
+                    taught = t["chapter"].format(n=n)
+                else:
+                    taught = t["later"]
+                used = ", ".join(f"`{x}`" for x in users.get(p["id"], []))
+                body.append(f"| []{{#{p['id'].lower()}}}{p['id']} | {p['statement']} | {srcs} | {taught} | {used} |")
+            body.append("")
+        write(ROOT / lang / "principles.qmd",
+              f"---\ntitle: {q(t['title'])}\ntoc: true\ntoc-depth: 2\nbody-classes: sources-page\n"
+              f"# Written by tools/prepare.py from figures/principles.yml. Do not edit.\n---\n\n"
+              f"# {t['title']}\n\n{t['intro']}\n\n" + "\n".join(body))
+
+
 def _writable_retry(func, path, _exc):
     """rmtree helper: Windows refuses to delete a read-only file or folder (OneDrive often sets the flag)."""
     os.chmod(path, stat.S_IWRITE)
@@ -183,7 +278,14 @@ def main() -> None:
         for lang in LANGS:
             left.append({"href": f"{lang}/sources.qmd", "text": f'<span class="{lang}-only">{TEXT[lang]["sources"]}</span>'})
     for lang in LANGS:
-        contents = [f"{lang}/index.qmd"] + [{"href": page_for(ch, lang), "text": nav_label(ch, lang)} for ch in chs]
+        contents = [f"{lang}/index.qmd"]
+        for ch in chs:                                  # a chapter with `part` in tutorial.yml begins a new group
+            if ch["part"]:
+                contents.append({"section": ch["part"]["title"][lang], "contents": []})
+            group = contents[-1]["contents"] if isinstance(contents[-1], dict) and "section" in contents[-1] else contents
+            group.append({"href": page_for(ch, lang), "text": nav_label(ch, lang)})
+        if (ROOT / "figures" / "principles.yml").exists():   # Appendix A, the design principles
+            contents.append(f"{lang}/principles.qmd")
         if has_ledger:
             contents.append(f"{lang}/sources.qmd")
         sidebars.append({"id": lang, "style": "floating", "contents": contents})
@@ -194,8 +296,12 @@ def main() -> None:
     # Chapter tables for the home pages.
     for lang in LANGS:
         t = TEXT[lang]
-        rows = [f"| | {t['col_chapter']} | {t['col_summary']} |", "|---|---|---|"]
+        head = [f"| | {t['col_chapter']} | {t['col_summary']} |", "|---|---|---|"]
+        rows = [] if chs and chs[0]["part"] else list(head)
         for ch in chs:
+            if ch["part"]:
+                question = (ch["part"].get("question") or {}).get(lang)      # optional: "I. Places: Where?"
+                rows += ["", f"### {ch['part']['title'][lang]}" + (f": {question}" if question else ""), "", *head]
             target = page_for(ch, lang)[3:]            # relative to the language folder
             rows.append(f"| {ch['n']} | [{ch['title'][lang]}]({target}) | {ch['summary'][lang]} |")
         write(ROOT / lang / "_chapters.md",
@@ -210,6 +316,7 @@ def main() -> None:
     write(ROOT / "_translation-status.json", json.dumps(status, indent=2, sort_keys=True) + "\n")
 
     sources_pages(has_ledger)
+    principles_pages(chs)
 
     missing = sum(1 for ch in chs for lang in LANGS if not ch["files"][lang])
     stale = sum(1 for s in status.values() if s["status"] != "current")

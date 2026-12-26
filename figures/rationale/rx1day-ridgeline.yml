@@ -1,0 +1,52 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: rx1day-ridgeline
+chapter: 13
+kind: chart
+question: "How does the distribution of the wettest day of the year change across Indonesia from north to south?"
+message: "The typical wettest day is about the same everywhere, 53-65 mm at 0.25 degree; the upper tail is not, longest at 4-6 S and 4-6 N, shortest near the equator."
+caption: >
+  Distribution of the annual maximum daily rainfall (Rx1day), 2000-2019, of every 0.25 degree cell in Indonesia, in
+  2-degree bands of latitude, from CHIRPS v3 daily rainfall averaged over 0.25 degree blocks. Kernel density
+  estimates on the log of the values (Scott's bandwidth), all on one vertical scale: heights compare between rows
+  but carry no units. Vertical lines: medians; numbers: cells per band, each with 20 years. Block values are a
+  median 82% of the wettest 0.05 degree cell in the block.
+data:
+  - what: "CHIRPS v3 daily rainfall, 2000-2019, Rx1day per 0.25 degree block, made by data/make_chirps3_rx1day.py"
+    ledger: [L89, L91, L113]
+  - what: "Indonesia's border, Natural Earth 50m admin 0"
+    ledger: [L96]
+  - what: "Band statistics, densities, bandwidths and the block-to-cell ratio, computed in Chapter 13 and its data script"
+    measured: "Chapter 13, sections 1 and 2; data/make_chirps3_rx1day.py"
+decisions:
+  - aspect: form
+    choice: "a ridgeline plot: one filled density curve per latitude band, staggered and slightly overlapping, with the median marked"
+    why: "Nine distributions along an ordered variable; overlapping curves in one panel would need nine colours, and boxplots hide the shape of the tails"
+    principles: [D43, D8]
+    ledger: [L112]
+  - aspect: axes
+    choice: "log axis from 10 to 600 mm labelled in mm; densities estimated on the log of the values; bands north at the top"
+    why: "Rx1day is skewed and compares by ratio; on a linear axis the tails flatten into the baseline; north at the top reads like a map"
+    principles: [D11, D26]
+    ledger: [L32]
+  - aspect: colour
+    choice: "one blue fill (#4292c6) with a dark blue outline (#08306b); no legend"
+    why: "The band is named on the axis, so colour carries no category; the fill and outline keep at least 3:1 contrast with the white page"
+    principles: [D12, D42]
+  - aspect: layout
+    choice: "single column, 80 x 95 mm; one vertical scale for all curves, tallest reaching about one and a half rows; cell counts at the right"
+    why: "A common scale keeps the areas comparable; the counts show how much data stands behind each curve, from 8 to 619 cells"
+    principles: [D32, D8]
+alternatives:
+  - form: "nine overlapping density curves in one panel"
+    why: "Nine colours cannot all stay 10 CIE76 apart for every reader, and the curves hide each other"
+    principles: [D20, D43]
+  - form: "boxplots per band"
+    why: "They show medians and quartiles but draw the same box for a long smooth tail and a second hump"
+    principles: [D8]
+    ledger: [L112]
+  - form: "histograms stacked as ridgelines"
+    why: "Ridgelines drawn from histograms tend to look poor, as Wilke notes"
+    principles: [D43]
+    ledger: [L112]
+colour_maps: []
+layout: {journal: house, width: single, height_mm: 95}

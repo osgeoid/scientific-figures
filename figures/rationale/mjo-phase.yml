@@ -1,0 +1,52 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: mjo-phase
+chapter: 12
+kind: chart
+question: "How does the MJO move, and does a heavy-rain day at Jakarta depend on its phase?"
+message: "The MJO goes round the phase diagram anticlockwise, one turn in 58 days in early 2018; at Jakarta in December-February a day of 20 mm or more comes on 5% of days in phase 1 and on 21% in phase 7, against 12% when the MJO is weak."
+caption: >
+  (a) The Wheeler-Hendon (2004) phase diagram for 25 December 2017 to 28 February 2018: daily RMM1 and RMM2
+  (dots), dates every ten days, the unit circle inside which the MJO is weak, and the eight phases. Equal scales
+  on both axes. (b) Share of December-February days, 2000-2024, with at least 20 mm at the CHIRPS v3 Jakarta cell,
+  for days with RMM amplitude at least 1 in each phase (phase 1 repeated after 8); dashed line: days with amplitude
+  below 1; numbers: days per phase. RMM data: Bureau of Meteorology.
+data:
+  - what: "BoM RMM index, rmm.74toRealtime.txt, 1974-2024"
+    ledger: [L110, L109]
+  - what: "CHIRPS v3 daily rainfall at the Jakarta cell, 2000-2024"
+    ledger: [L89, L91]
+  - what: "Phase sectors, shares, counts and circular means, computed in Chapter 12"
+    measured: "Chapter 12, sections 1 to 3"
+decisions:
+  - aspect: form
+    choice: "(a) a phase-space track of one event; (b) bars of the heavy-rain share per phase with a reference line for weak days"
+    why: "The phase diagram shows position and strength together and makes eastward movement an anticlockwise turn; a share is an amount, so bars from zero, with the weak days as the baseline the phases are compared with"
+    principles: [D9, D40]
+    ledger: [L109]
+  - aspect: axes
+    choice: "(a) RMM1 and RMM2 from -4 to 4 with equal scales; (b) phases 1 to 8 and phase 1 again, shares from 0 to 25%"
+    why: "Amplitude is a distance, so the unit circle must look like a circle; phase is circular, so the step from 8 back to 1 is drawn as well"
+    principles: [D40, D9]
+    ledger: [L111]
+  - aspect: colour
+    choice: "one dark blue for the track and the bars, grey (#767676) for the reference elements; time along the track written as dates, not coloured"
+    why: "A light-to-dark time ramp fades out at its light end on white and needs a legend; dates written on the track need no decoding"
+    principles: [D12, D42]
+  - aspect: layout
+    choice: "double column, 180 x 80 mm, the square diagram beside the bars"
+    why: "The diagram needs equal scales and so a square panel; the bars read the same phases"
+    principles: [D32, D35]
+alternatives:
+  - form: "RMM1 and RMM2 as two time series"
+    why: "Two lines in quadrature hide the circle; the reader must work out the phase from both at once"
+    principles: [D40]
+    ledger: [L109]
+  - form: "a polar bar chart of the shares"
+    why: "It wraps phase 8 to phase 1 naturally, but the bars are then judged by length along radii and by area, less accurately than bars on a common baseline"
+    principles: [D1]
+  - form: "the arithmetic mean of the phase numbers"
+    why: "Phases 8 and 1 average to 4.5, the opposite side of the circle"
+    principles: [D40]
+    ledger: [L111]
+colour_maps: []
+layout: {journal: house, width: double, height_mm: 80}

@@ -1,0 +1,45 @@
+# Reasons file: every design decision of the figure, with its principle (figures/principles.yml) and sources
+# (ledger.md). Checked by figures/check_figure.py; shown as the "Why this figure." box in Chapter 3.
+id: lightness-profiles
+chapter: 3
+kind: chart
+question: "Does the lightness of a colour map rise steadily from one end to the other, as the order of the data does?"
+message: "Jet's lightness climbs to a peak about two thirds along and falls back, so its lowest and highest values are both dark; viridis and grey rise steadily."
+caption: >
+  CIELAB lightness L* along three matplotlib colour maps, sampled at 256 points: (a) jet, (b) viridis,
+  (c) grey. The strip under each curve shows the colour map itself. Lightness computed from sRGB with
+  the D65 white point (figures/figkit/colour.py).
+data:
+  - what: "L* of 256 colours along each colour map, computed in Chapter 3 from matplotlib's colour tables"
+    measured: "Chapter 3, section 2"
+decisions:
+  - aspect: form
+    choice: "a curve of L* against position along the map"
+    why: "Lightness is what orders colours at the scale of image detail; a curve on a common scale shows where it rises and falls, which the colours alone do not give as a number"
+    principles: [D1, D13]
+    ledger: [L36]
+  - aspect: axes
+    choice: "one L* axis, 0 to 100, shared by the three panels"
+    why: "Panels compared side by side need one scale, so the eye compares curves, not tick labels"
+    principles: [D1, D3]
+  - aspect: colour
+    choice: "curves in black; each colour map shown once, as a strip under its curve; jet shown as a counterexample"
+    why: "The curves carry the measurement and get the highest contrast; the strip links each curve to colours readers know"
+    principles: [D42, D14]
+  - aspect: layout
+    choice: "three panels in one row, double column, 180 x 55 mm, labelled a, b, c"
+    why: "Small multiples in a row put the three curves at the same height for comparison, at the width the figure is printed"
+    principles: [D3, D32, D35]
+alternatives:
+  - form: "the three curves in one panel"
+    why: "The curves would have to be told apart by colour or line style, in a figure about how colour misleads; separate panels need neither"
+    principles: [D3]
+  - form: "the colour maps alone, without curves"
+    why: "A strip shows the colours but gives no measure of their lightness; the curve gives the number the argument rests on"
+    principles: [D13]
+    ledger: [L36]
+colour_maps:
+  - {name: jet, kind: sequential, counterexample: true, principles: [D14]}
+  - {name: viridis, kind: sequential, principles: [D13]}
+  - {name: gray, kind: sequential, principles: [D13]}
+layout: {journal: house, width: double, height_mm: 55}

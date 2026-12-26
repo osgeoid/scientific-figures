@@ -1,39 +1,166 @@
 ---
-title: "Templat tutorial"
-description: "Titik awal untuk tutorial OSGeo Indonesia: situs web dwibahasa berisi notebook yang sudah dieksekusi."
+title: "Grafik Ilmiah dengan Python: Ilmu Kebumian di Indonesia"
+description: "Gambar untuk makalah jurnal dengan Python, masing-masing dengan alasan desainnya dan sumber di baliknya, memakai data ilmu kebumian Indonesia."
 toc: false
 ---
 
-# Templat tutorial
-
-<!-- Citra hero, seperti di halaman beranda tutorial OSGeo Indonesia lainnya: pita 1800 x 517 px yang digambar
-dari data tutorial itu sendiri oleh sebuah skrip (figures/hero.py di repositori-repositori itu), disimpan sebagai
-assets/hero/hero.webp. Tulis satu baris di bawah judul seperti contoh di bawah, hapus tanda komentarnya, dan beri
-citra itu keterangan yang menyatakan apa yang ditampilkannya dan dari mana datanya, serta fig-alt untuk pembaca yang
-tidak dapat melihatnya.
+# Grafik Ilmiah dengan Python: Ilmu Kebumian di Indonesia
 
 ::: {.lead}
-Satu baris tentang apa yang dikerjakan tutorial ini
+Gambar untuk makalah jurnal, masing-masing dengan alasannya, dengan data Indonesia
 :::
 
-![Apa yang ditampilkan citra ini, datanya, dan sumbernya.](../assets/hero/hero.webp){.hero fig-alt="Apa yang akan dilihat pembaca."}
--->
+![Jawa di antara Laut Jawa yang dangkal dan Samudra Hindia, dari ETOPO1 beresolusi 1 menit busur (ledger L133, L134), digambar seperti di Bab 19: daratan dalam sembilan kelas YlOrBr dari ColorBrewer, dari pantai sampai di atas 2.500 m, laut dalam sembilan kelas Blues, keduanya makin gelap menjauhi permukaan laut, disinari dari utara-barat laut dengan eksagerasi vertikal 10.](../assets/hero/hero.webp){.hero fig-alt="Peta Jawa yang memanjang mendatar, dari ujung baratnya di kiri sampai Bali dan bagian barat Lombok di kanan. Pulau itu kuning pucat di sepanjang pantainya dan jingga sampai cokelat tua pada deretan puncak gunung api di sepanjang pulau. Di utara pulau, Laut Jawa hampir putih, sangat dangkal. Di selatannya dasar laut menurun melalui pita-pita biru muda sampai biru tua."}
 
-Ini adalah titik awal untuk tutorial dari OSGeo Indonesia. Bentuknya situs web berisi bab-bab; setiap bab
-berupa notebook Jupyter yang ditampilkan bersama keluarannya atau halaman biasa, dalam bahasa Inggris, dalam
-Bahasa Indonesia, atau keduanya. Ganti halaman ini dengan pengantar tutorial Anda sendiri: apa yang diajarkan,
-untuk siapa, dan apa yang perlu disiapkan pembaca sebelum mulai.
+Tutorial ini membuat gambar untuk makalah jurnal dengan Python dan matplotlib, memakai data nyata tentang
+Indonesia. Tutorial dimulai dari hujan: monsun, ENSO dan Dipol Samudra Hindia, laut di sekitar kepulauan, dan
+hari-hari MJO. Lalu hujan diikuti sampai ke sungai dan ke lereng yang longsor, kemudian beralih ke bumi padat di
+bawah Jawa, dan diakhiri dengan gambar-gambar satu makalah yang dibaca bersama dan dikirim ke jurnal.
+
+Setiap gambar disertai **alasannya**: mengapa bentuk ini, mengapa warna ini, mengapa ukuran dan proyeksi ini. Setiap
+alasan menyebut sebuah prinsip dari penelitian tentang persepsi dan kartografi, dan setiap prinsip menyebut sumber
+yang sudah dibaca. Sebuah skrip memeriksa setiap gambar jadi terhadap ketentuan jurnal dan terhadap alasannya, dan
+gambar belum selesai sebelum pemeriksaan itu lulus.
+
+**Untuk siapa.** Peneliti dan mahasiswa ilmu kebumian dan lingkungan yang sudah membuat plot dengan Python dan ingin
+gambar yang diterima jurnal dan tidak dapat disalahbaca. Anda perlu bisa membaca dan menjalankan notebook Jupyter.
+
+## Apa bedanya
+
+- **Setiap gambar menyertakan alasannya.** File alasan di samping setiap gambar mencatat setiap keputusan desain,
+  prinsip di baliknya, dan alternatif yang ditolak. `figures/check_figure.py` menolak gambar yang file alasannya
+  kurang satu alasan atau merujuk sumber yang belum dibaca.
+- **Diperiksa, bukan dikira-kira.** Pemeriksaan yang sama mengukur ukuran, huruf, ketebalan garis, font, resolusi,
+  peta warna, kontras, dan keamanan bagi buta warna pada file yang tersimpan. Bagian VIII menambahkan pemeriksaan
+  untuk sebuah rangkaian gambar (satu warna, satu makna) dan terhadap lima jurnal.
+- **Dirancang pada ukuran akhir.** Gambar dibuat dalam milimeter untuk satu atau dua kolom jurnal, dengan teks 7 pt,
+  sehingga tidak ada yang diskalakan sesudahnya.
+- **Data nyata, satu negara.** Hujan CHIRPS, suhu laut, pelampung Argo, sungai GloFAS, laporan longsor NASA, IMERG,
+  relief ETOPO1, dan katalog gempa USGS, semuanya tentang Indonesia, semuanya ada di repositori.
+- **Setiap angka punya sumber.** Setiap angka dalam teks adalah keluaran sel di bab yang sama atau baris di halaman
+  sumber, yang menyatakan bagaimana angka itu diukur atau di mana dibaca.
+- **Gambar yang ditolak juga ditampilkan.** Grafik dua sumbu (Bab 7) dan tampilan 3D (Bab 21) digambar, diukur, dan
+  disisihkan, beserta alasannya.
+
+## Cakupan dan batasan tutorial ini
+
+- **Kursus tentang gambar, bukan kajian iklim atau bahaya.** Analisisnya nyata tetapi singkat, dipilih karena
+  memerlukan jenis gambar tertentu. Analisis itu tidak meramalkan hujan, banjir, longsor, atau gempa, dan bukan
+  sumber resmi.
+- **Model dan laporan disebut sebagai model dan laporan.** Debit sungai berasal dari model GloFAS, bukan dari pos
+  duga air (Bab 15); data longsor berasal dari laporan yang dihimpun dari berita (Bab 17). Setiap bab menyatakan apa
+  yang dapat dan tidak dapat ditunjukkan datanya.
+- **Pemeriksaan menguji apa yang diukurnya.** Sebuah gambar dapat lulus semua uji dan tetap menyesatkan; alasannya
+  dituliskan agar pembaca dapat memperdebatkannya (Bab 24).
+- **Satu pustaka plot.** Semua digambar dengan matplotlib dan cartopy. Prinsip-prinsipnya berlaku untuk alat lain;
+  kodenya tidak.
+
+## Perangkat lunak
+
+| Perangkat lunak | Gunanya di sini |
+|---|---|
+| Python dengan matplotlib | setiap gambar; `figures/paper.mplstyle` menetapkan gaya baku |
+| cartopy | proyeksi peta, garis pantai, dan label derajat |
+| NumPy, pandas, SciPy, xarray, dan netCDF4 | membaca dan meringkas data di `data/` |
+| `figures/figkit` | kode bersama bab-bab: ukuran gambar, palet, label panel, penyimpanan, pemeriksaan gambar, pemeriksaan rangkaian, dan laporan pengiriman |
+| Jupyter | bab-bab berupa notebook yang sudah dijalankan |
+
+## Alur kerja
+
+Setiap kotak adalah sebuah hasil. Setiap panah memuat bab-bab yang mengerjakan langkah itu.
+
+```{mermaid}
+%%{init: {"theme": "neutral"}}%%
+flowchart TB
+  S["Python dan data terbuka tentang Indonesia"] -->|Bab 1 sampai 4| A["Gambar yang diterima jurnal<br/>ukuran, file gaya, pemeriksaan, file alasan"]
+  A -->|Bab 5 sampai 9| B["Hujan di Indonesia<br/>monsun, ENSO dan IOD di peta"]
+  B -->|Bab 10 sampai 14| C["Laut dan cuaca<br/>suhu laut, Argo, MJO, hari terbasah, musim hujan"]
+  C -->|Bab 15 sampai 18| D["Hujan di daratan<br/>sungai yang menanggapi, lereng yang longsor"]
+  D -->|Bab 19 sampai 21| E["Bumi padat<br/>relief, palung, lempeng di bawah Jawa"]
+  E -->|Bab 22 sampai 24| F["Gambar-gambar satu makalah<br/>satu warna, satu makna; jurnal mana pun; siap dikirim"]
+```
 
 ## Bab
 
 {{< include _chapters.md >}}
 
-Bab yang baru ditulis dalam satu bahasa tetap muncul di daftar bahasa lainnya, berupa halaman singkat yang
-menautkan ke versi yang sudah ada.
+Ke-24 bab sudah siap, dalam delapan bagian. Setiap bab dibuka dengan "Sekilas": apa yang dibangun, apa yang
+diperlukan dari bab-bab sebelumnya, dan berapa lama notebook-nya berjalan: sekitar satu menit atau kurang untuk
+setiap bab saat diuji. Setiap bagian menjawab satu pertanyaan, dari apa yang harus dilakukan gambar dalam makalah
+sampai apa yang berubah ketika jurnalnya berganti.
 
 ## Sebelum mulai
 
-- **Perangkat lunak:** environment dalam [`environment.yml`](https://github.com/osgeoid/tutorial-template/blob/main/environment.yml).
-- **Data:** bab pertama memakai sebuah file kecil di `sample-data/` yang sudah disertakan dalam repositori.
-- **Notebook:** setiap bab ditampilkan bersama keluaran dari eksekusi penulis. Tautan "Lihat sumber" di bagian
-  bawah setiap halaman membukanya di GitHub, tempat Anda dapat mengunduh dan menjalankannya sendiri.
+- **Perangkat lunak:** lingkungan conda dalam
+  [`environment.yml`](https://github.com/osgeoid/scientific-figures/blob/main/environment.yml):
+  `conda env create -f environment.yml`.
+- **Diuji pada:** Windows 11 dengan Python 3.14.10, matplotlib 3.11.2, cartopy 0.26.0, xarray 2026.9.0, dan pandas
+  3.1.1. Notebook-nya belum dijalankan di macOS atau Linux.
+- **Data:** semua yang dibaca bab-bab ada di `data/` dalam repositori, sekitar 13 MB, bersama skrip yang membuat
+  setiap file. Satu-satunya unduhan adalah garis pantai Natural Earth, beberapa MB, yang diambil cartopy saat peta
+  pertama digambar (Bab 6).
+- **Urutan:** jalankan Bagian I lebih dulu; bagian itu menyiapkan file gaya, pemeriksaan, dan file alasan yang
+  dipakai setiap bab berikutnya. Bagian VIII membaca gambar-gambar tersimpan dari bab-bab sebelumnya, jadi
+  jalankan bab-bab itu lebih dulu.
+- **Notebook:** setiap bab ditampilkan bersama keluaran dari eksekusi penulis, dan setiap bab diakhiri titik periksa
+  yang berhenti dengan galat bila hasilnya tidak sesuai dengan yang dinyatakan bab itu. Tautan "Lihat sumber" di
+  bagian bawah setiap halaman membukanya di GitHub.
+
+## Asal angka
+
+Setiap angka dan fakta dalam bab-bab berasal dari keluaran sel di bab yang sama atau dari baris di
+[halaman sumber](sources.qmd), yang menyatakan bagaimana angka itu diukur, dengan skrip apa, atau di mana dan kapan
+dibaca. Ke-44 prinsip desain didaftar per tema di [Lampiran A](principles.qmd), masing-masing dengan sumbernya, bab
+yang mengajarkannya, dan gambar yang menerapkannya. Ke-27 gambar dalam tutorial ini punya file alasan, dan semuanya
+lulus pemeriksaannya.
+
+## Kredit data
+
+- **Curah hujan:** Climate Hazards Center, UC Santa Barbara, CHIRPS versi 3, doi:10.15780/G2JQ0P; CC BY 4.0
+  (ledger L89). Bab 4 sampai 6, 8, 9, dan 12 sampai 16.
+- **Curah hujan pembanding:** Copernicus Climate Change Service, AgERA5, doi:10.24381/cds.6c68c9bb; CC BY
+  (ledger L92). Bab 5.
+- **Curah hujan setengah-jaman:** NASA GES DISC, GPM IMERG Final V07, doi:10.5067/GPM/IMERG/3B-HH/07; CC0
+  (ledger L129). Bab 17, 18, dan 23.
+- **Indeks iklim:** NOAA Climate Prediction Center, RONI dan ONI (ledger L98, L104); NOAA PSL, Dipole Mode Index
+  dari HadISST1.1 (ledger L99); Bureau of Meteorology, indeks RMM untuk MJO (ledger L110). Bab 7 sampai 9, 12, dan
+  15.
+- **Suhu laut:** NOAA NCEI, OISST v2.1, melalui NOAA PSL (ledger L101). Bab 10.
+- **Profil laut:** International Argo Program dan program-program nasional yang mendukungnya, doi:10.17882/42182;
+  tersedia bebas (ledger L108). Bab 11.
+- **Debit sungai:** Copernicus Emergency Management Service, GloFAS versi 4, disajikan oleh Open-Meteo Flood API;
+  CC BY 4.0, kredit Open-Meteo.com (ledger L115, L116). Bab 15 dan 16.
+- **Daerah aliran sungai:** HydroSHEDS, HydroBASINS dan HydroRIVERS, © World Wildlife Fund, Inc., dipakai di bawah
+  lisensi HydroSHEDS (ledger L118, L119; pemberitahuan di `data/hydrosheds-notice.txt`). Bab 16.
+- **Longsor:** NASA Cooperative Open Online Landslide Repository (COOLR), dengan Global Landslide Catalog NASA, di
+  bawah izin NASA untuk memakai dan menyebarkan (ledger L120; salinan di `data/coolr-permission.txt`). Bab 17, 18,
+  dan 23.
+- **Relief:** NOAA NCEI, ETOPO1 Ice Surface (Amante dan Eakins 2009, doi:10.7289/V5C8276M); bebas dipakai dan
+  disebarkan ulang, bukan untuk keperluan hukum (ledger L133, L134). Bab 19 sampai 21.
+- **Gempa dan lempeng:** U.S. Geological Survey, katalog ComCat dan Slab2 (Hayes 2018, doi:10.5066/F7PV6JNV);
+  domain publik (ledger L136, L137, L140). Bab 20 dan 21.
+- **Garis pantai:** Natural Earth; domain publik (ledger L96).
+
+Sumber, tanggal, dan ketentuan setiap file ada di [halaman sumber](sources.qmd) dan di
+[LICENSE-CONTENT.md](https://github.com/osgeoid/scientific-figures/blob/main/LICENSE-CONTENT.md).
+
+## English
+
+Tutorial ini ditulis dalam bahasa Inggris lebih dulu, dan ke-24 babnya juga ada dalam
+[edisi bahasa Inggris](../en/index.qmd). Di edisi bahasa Indonesia, label gambar dan alasan yang ditampilkan di bawah
+setiap gambar tetap dalam bahasa Inggris, agar kedua edisi berbagi satu set gambar; bila sebuah bab berubah di
+edisi bahasa Inggris, terjemahannya menyusul.
+
+## Repositori
+
+Kode sumber, isu, dan riwayat: [github.com/osgeoid/scientific-figures](https://github.com/osgeoid/scientific-figures).
+Koreksi dan terjemahan sangat diterima: lihat
+[cara berkontribusi](https://github.com/osgeoid/scientific-figures/blob/main/CONTRIBUTING.id.md).
+Pengelola: Benny Istanto. Bagian dari tutorial [OSGeo Indonesia](https://osgeo.id/).
+
+## Lisensi dan sitasi
+
+Kode berlisensi [Mozilla Public License 2.0](https://github.com/osgeoid/scientific-figures/blob/main/LICENSE), teks dan
+gambar berlisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.id). Data tetap mengikuti ketentuannya sendiri, yang
+didaftar di atas dan di [halaman sumber](sources.qmd). Untuk menyitasi tutorial ini, gunakan
+[file sitasi](https://github.com/osgeoid/scientific-figures/blob/main/CITATION.cff) di repositori.

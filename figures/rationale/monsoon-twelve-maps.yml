@@ -1,0 +1,70 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: monsoon-twelve-maps
+chapter: 6
+kind: map
+question: "In which months is each part of Indonesia wet or dry, on average?"
+message: "Most of Indonesia is wettest from November to April; Java, Bali and Nusa Tenggara dry out from June to September, while Maluku is wettest in the middle of the year."
+caption: >
+  Mean monthly rainfall over Indonesia, 1991-2020, from CHIRPS v3 (Climate Hazards Center,
+  doi:10.15780/G2JQ0P), averaged to 0.1 degree; (a) January to (l) December. Classes are the breaks of
+  BMKG's monthly rainfall maps; colours are ColorBrewer YlGnBu, nine classes. Plate Carrée projection
+  (WGS84 latitude and longitude); the scale bar holds along 8.5 S, within 2.2% across the map. Coastlines
+  from Natural Earth. Areas outside land have no CHIRPS data.
+data:
+  - what: "CHIRPS v3 mean monthly rainfall 1991-2020, summed from dekads and averaged to 0.1 degree by data/make_chirps3_idn.py"
+    ledger: [L89, L77]
+  - what: "Natural Earth coastlines and Indonesia's border, public domain"
+    ledger: [L96]
+  - what: "class shares, wettest and driest months and projection factors, computed in Chapter 6"
+    measured: "Chapter 6, sections 2, 3 and 6"
+decisions:
+  - aspect: form
+    choice: "twelve maps as small multiples, one per calendar month, in four rows of three"
+    why: "Static small multiples let the reader compare months side by side, which was more accurate for analysis than an animation of the same data"
+    principles: [D3]
+    ledger: [L19]
+  - aspect: projection
+    choice: "Plate Carrée (latitude and longitude), extent 94-142 E, 12 S-7 N"
+    why: "Over Indonesia's latitudes Mercator, Plate Carrée and the equal-area cylindrical projection all distort scale or area by at most 4.5% (measured with PROJ); the data are on a latitude-longitude grid, which Plate Carrée draws without resampling"
+    principles: [D27, D28]
+    ledger: [L66]
+  - aspect: classes
+    choice: "nine classes at BMKG's breaks, 0-20, 20-50, 50-100, 100-150, 150-200, 200-300, 300-400, 400-500 and above 500 mm, the same on every panel"
+    why: "The maps are read to look values up, which classes allow; BMKG's breaks are thresholds Indonesian readers know and stay fixed through the year, while quantiles computed per month would give one colour a different meaning on each panel. Cost recorded: 37-48% of cells fall in 200-300 mm in the wet months"
+    principles: [D23, D24, D25]
+    ledger: [L55, L59, L62]
+  - aspect: colour
+    choice: "ColorBrewer YlGnBu, nine classes, one colour per class, light for dry and dark for wet; coastlines dark grey #4d4d4d"
+    why: "Rainfall is an ordered amount, so the scheme is sequential with lightness falling steadily (99 to 13 L*), darker meaning more on a light page; ColorBrewer flags YlGnBu as safe for colour vision deficiency. Measured limit: the two driest classes come within 4.4 CIE76 in the tritan simulation"
+    principles: [D13, D15, D16, D18, D22]
+    ledger: [L47]
+  - aspect: legend
+    choice: "one horizontal legend for all twelve panels, open-ended above 500 mm, titled with the variable, unit and reference period"
+    why: "Maps compared in a series share one legend; the reference period of a mean belongs with it"
+    principles: [D25, D39]
+    ledger: [L62, L77]
+  - aspect: map elements
+    choice: "scale bar of 1000 km and north arrow on the first panel only; degree labels on the outer panels; projection and sources in the caption"
+    why: "A map gives its scale, north, coordinate system, sources and legend; every panel shares scale and orientation, so one bar and one arrow serve all twelve"
+    principles: [D31]
+    ledger: [L10, L12]
+  - aspect: layout
+    choice: "double column, 180 x 128 mm, panels labelled a to l with the month as title"
+    why: "Designed at the printed width; three columns keep each map about 55 mm wide, so a 0.1 degree cell is about 0.12 mm"
+    principles: [D32, D35]
+alternatives:
+  - form: "an animation of the twelve months"
+    why: "The reader would have to remember earlier frames to compare months; static small multiples were more accurate for analysis"
+    principles: [D3]
+    ledger: [L19]
+  - form: "quantile classes computed for each month"
+    why: "January's breaks run from 184 to 368 mm and August's from 62 to 289 mm, so the same colour would mean different amounts on different panels"
+    principles: [D24, D25]
+    ledger: [L62]
+  - form: "a continuous colour ramp without classes"
+    why: "Keeps detail, but readers cannot look a value up in the legend, which is what these maps are for"
+    principles: [D23]
+    ledger: [L59]
+colour_maps:
+  - {name: cb-YlGnBu-9, kind: sequential, principles: [D13, D15, D18]}
+layout: {journal: house, width: double, height_mm: 128}

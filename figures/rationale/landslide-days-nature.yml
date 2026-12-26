@@ -1,0 +1,63 @@
+# Reasons file: the figure of Chapter 18 redrawn for Nature in Chapter 23; only the layout decision and one alternative differ.
+id: landslide-days-nature
+chapter: 23
+kind: chart
+question: "How often does rain of a given amount come with a reported landslide on Java, and where do landslide days fall among all days?"
+message: "The rate of reported landslides rises steadily with the rain of the day, from 0.08 to about 2.2 per thousand cell-days, yet even on days with 50 mm or more more than 99.7% of cell-days have no report; landslide days spread across wet days and wet weeks, and some fall on days with little rain."
+caption: >
+  The figure of Chapter 18 (landslide-days-among-all-days), redrawn for Nature.
+  (a) Reported landslides per thousand cell-days on Java, 2007-2018, by the IMERG Final V07 rain of the local day
+  (UTC+7) at the cell, for the 118 cells holding reports with a location accuracy of 10 km or better; numbers over
+  the bars are landslide cell-days (162 in all). (b) Every cell-day at those cells by the rain of the day and the
+  rain of the 7 days before: the background counts cell-days in boxes of 5 by 10 mm (ColorBrewer Greys, classes
+  growing by factors of ten; 49 cell-days lie beyond the axes, none with a landslide); orange dots are the landslide cell-days. Reports from the NASA Global
+  Landslide Catalog, compiled mostly from English-language news: rates are of reported landslides.
+data:
+  - what: "IMERG Final V07 daily rain at the landslide report cells, made by data/make_landslide_imerg.py"
+    ledger: [L129, L130]
+  - what: "NASA COOLR landslide reports, Global Landslide Catalog, made by data/make_coolr_indonesia.py"
+    ledger: [L120, L128]
+  - what: "Use of non-triggering rain and antecedent rain"
+    ledger: [L123]
+  - what: "Rates by class, medians, AUC values and counts, computed in Chapter 18"
+    measured: "Chapter 18, sections 1 and 2"
+decisions:
+  - aspect: form
+    choice: "a bar chart of rates by rain class beside a scatter of the landslide cell-days over a two-dimensional histogram of all cell-days"
+    why: "The rate answers how often; the background shows how rare landslide days are and where they fall among all days, which a plot of landslide days alone cannot"
+    principles: [D8, D1]
+  - aspect: axes
+    choice: "rates from zero, classes in order at equal widths, the number of cases over each bar; rain of the day 0-150 mm and of the 7 days before 0-500 mm, linear"
+    why: "Rates are amounts and start at zero; the counts show that each rate rests on 18 to 52 cases"
+    principles: [D9, D8]
+  - aspect: classes
+    choice: "rain classes with breaks at 1, 5, 10, 20 and 50 mm, fixed before looking at the rates"
+    why: "Round amounts a reader can compare with a gauge; breaks fitted to the rates would make the steps look cleaner than they are"
+    principles: [D24]
+  - aspect: colour
+    choice: "background counts on ColorBrewer Greys, 5 classes growing by factors of ten from 1 to over 10 000; landslide cell-days as orange dots (#d55e00) with a black edge; bars in grey (#767676)"
+    why: "Counts are ordered magnitudes, so a sequential scheme, light for few and dark for many; classes growing by a factor show counts that span five orders of magnitude; grey, not blue, because blue means rain in the figures of Chapters 15 and 17 and the darkest boxes here hold the days with the least rain; orange stands for landslides only, is not in the grey scheme, and the black edge keeps each dot visible on every class"
+    principles: [D15, D16, D18, D22, D42, D25]
+    ledger: [L4, L51]
+  - aspect: layout
+    choice: "Nature double column, 183 x 85 mm, redrawn from the code of Chapter 18 at the new width, not scaled; text 7 pt, panel labels a, bold, 8 pt; the rates narrower on the left, the scatter wider on the right with its colour bar"
+    why: "Nature names 183 mm for two columns and allows text up to 7 pt; redrawn, the text stays at 7 pt, while the 180 mm file scaled to 183 mm would set it at 7.12 pt and the labels at 8.13 pt"
+    principles: [D32, D33, D35]
+    ledger: [L3, L146]
+alternatives:
+  - form: "the 180 mm house figure of Chapter 18, scaled to the journal's width"
+    why: "Scaling multiplies text, lines and labels by the same factor, so sizes the journal fixes move off them; Chapter 23 measures the result for each journal"
+    principles: [D32]
+    ledger: [L146]
+  - form: "landslide cell-days only, as a histogram of their rain"
+    why: "It would show where landslide days fall but not how many ordinary days had the same rain"
+    principles: [D8]
+  - form: "all cell-days as points"
+    why: "Half a million points overplot into a solid block; counting them in boxes keeps the density readable"
+    principles: [D8]
+  - form: "a continuous colour scale on the counts"
+    why: "Counts run from 1 to over 100 000 per box: a linear scale would show one dark box and white elsewhere"
+    principles: [D23, D15]
+colour_maps:
+  - {name: cb-Greys-5, kind: sequential, principles: [D13, D15]}
+layout: {journal: nature, width: double, height_mm: 85}

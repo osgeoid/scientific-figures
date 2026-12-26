@@ -7,6 +7,10 @@ en/untranslated/
 id/untranslated/
 en/sources.qmd
 id/sources.qmd
+en/principles.qmd
+id/principles.qmd
+figures/out/
+
 
 # --- Rendered website and Quarto cache: the publishing workflow renders the site ---------------------
 _site/
@@ -40,10 +44,17 @@ GEMINI.md
 
 # --- Working files and data --------------------------------------------------------------------------
 temp/
-data/
+data/*
 *.nc
 *.tif
 *.zip
+# The tutorial's own small data files and the scripts that made them are kept (about 13 MB)
+!data/*.py
+!data/*.csv
+!data/*.txt
+!data/*.data
+!data/*.nc
+!data/*.geojson
 
 # --- Python and Jupyter ------------------------------------------------------------------------------
 __pycache__/

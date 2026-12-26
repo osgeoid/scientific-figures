@@ -1,0 +1,54 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: solo-hydrograph
+chapter: 15
+kind: chart
+question: "How, and how fast, does the lower Bengawan Solo answer the rain that falls upstream?"
+message: "In 2015-16 the river stayed near zero until rain began in November and peaked at 2459 m3/s on 12 February 2016 after a long wet spell; over twenty years it answers a wet day most strongly two days later and keeps part of the answer for weeks."
+caption: >
+  (a) The rain box (blue, 110.4-112.0 E, 8.2-7.0 S), the GloFAS cell used for discharge (green triangle) and two
+  towns from Natural Earth. (b) Daily CHIRPS v3 rain averaged over the box, October 2015 to May 2016, drawn down
+  from zero at the top. (d) Daily discharge of GloFAS version 4 reanalysis at that cell, simulated by LISFLOOD
+  driven by ERA5, via the Open-Meteo Flood API, on the same time axis. (c) Correlation between rain and the
+  discharge 0 to 30 days later, 2000-2019, for daily values (dashed) and daily anomalies from the mean of each
+  calendar day (solid). The rectangle is not the basin outline.
+data:
+  - what: "CHIRPS v3 daily rainfall, 2000-2019, averaged over a rectangle by data/make_chirps3_solo_rain.py"
+    ledger: [L89, L91]
+  - what: "GloFAS version 4 reanalysis river discharge via the Open-Meteo Flood API, made by data/make_glofas_solo_openmeteo.py"
+    ledger: [L115, L116]
+  - what: "Coastline and towns, Natural Earth"
+    ledger: [L96]
+  - what: "Lagged correlations, monthly means, the late-August pulse and the 2015-16 season figures, computed in Chapter 15"
+    measured: "Chapter 15, sections 1 to 3"
+decisions:
+  - aspect: form
+    choice: "rain and discharge in two panels stacked on one shared time axis, each with its own y axis; a lagged correlation panel and a locator map beside them"
+    why: "Two variables with different units; a second y axis would make their relative heights arbitrary, while a shared time axis lines up each rain event above the river's answer"
+    principles: [D10, D1]
+    ledger: [L33]
+  - aspect: axes
+    choice: "rain bars from zero at the top of their panel, growing down; discharge from zero at the bottom; lag 0 to 30 days on panel c; one wet season, October 2015 to May 2016, after the late-August pulse"
+    why: "Bars show amounts and start at zero wherever zero is drawn; hanging the rain keeps the largest rain and the largest discharge apart where the panels meet (a design argument, not a measured result); one season keeps single events readable"
+    principles: [D9, D1]
+  - aspect: colour
+    choice: "rain in blue bars (#0072b2), discharge in a bluish green line (#009e73); in panel c solid black and dashed grey (#767676) lines, labelled directly"
+    why: "Each variable differs in colour and in the kind of mark, and the two correlations in grey level and line style, so no reader depends on hue alone; all marks keep at least 3:1 contrast with white, and text is black or grey because green text reaches only 3.4:1; blue is rain and orange is landslides across the figures of Parts V and VI, so the discharge takes a third colour"
+    principles: [D20, D42, D25]
+    ledger: [L4, L51]
+  - aspect: layout
+    choice: "double column, 180 x 110 mm; map and lag panel on the left, the hydrograph on the right with the discharge panel taller; panels lettered row by row"
+    why: "The hydrograph is the message and gets the width; the map says where the two series come from, with scale, north arrow and coordinates"
+    principles: [D32, D31, D35]
+alternatives:
+  - form: "rain and discharge on twin y axes in one panel"
+    why: "Either axis range is arbitrary, so the curves could be made to cross or correlate at will"
+    principles: [D10]
+    ledger: [L33]
+  - form: "all twenty years in one hydrograph"
+    why: "7305 days in 120 mm of width leave about 60 days per millimetre: single events merge, and the slopes of a rise become vertical lines"
+    principles: [D6]
+  - form: "rain bars standing on the same baseline as the discharge, in one panel"
+    why: "The tallest bars and the highest discharge would overlap in the wet months, which are the months that matter"
+    principles: [D10]
+colour_maps: []
+layout: {journal: house, width: double, height_mm: 110}

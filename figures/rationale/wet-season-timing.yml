@@ -1,0 +1,54 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: wet-season-timing
+chapter: 14
+kind: map
+question: "When in the year is the wet season centred across Indonesia, and how strongly is the rain gathered into it?"
+message: "The wet season is centred in January or February over most of western and southern Indonesia, and most concentrated along Java and Nusa Tenggara; in much of eastern Indonesia the rain is spread through the year (R below 0.1 in one cell in five), so its centre says little."
+caption: >
+  (a) Month at the centre of the wet season: the circular mean of the twelve months weighted by their mean rainfall,
+  1991-2020, from CHIRPS v3 at 0.25 degree; dots mark cells where the resultant length R is below 0.1. Colours:
+  matplotlib twilight, cyclic, one class per month; legend as a ring. (b) R, from 0 (rain spread evenly or in two
+  opposite seasons) to 1 (all in one month); ColorBrewer Blues, nine classes. Plate Carrée; coastlines from
+  Natural Earth.
+data:
+  - what: "CHIRPS v3 monthly rainfall at 0.25 degree, 1991-2020 monthly means, made by data/make_chirps3_idn.py"
+    ledger: [L89, L77]
+  - what: "Indonesia's border for the statistics, Natural Earth 50m admin 0"
+    ledger: [L96]
+  - what: "Circular means, R, second harmonic and the colour measurements, computed in Chapter 14"
+    measured: "Chapter 14, sections 1 and 2"
+decisions:
+  - aspect: form
+    choice: "two maps: the centre of the wet season, and its concentration R; cells with R below 0.1 dotted on the first"
+    why: "A mean direction is only meaningful with its resultant length; where R is small the centre rests on a small difference, or on two seasons that cancel, and must not be coloured as if it were as certain as elsewhere"
+    principles: [D40, D3]
+    ledger: [L111]
+  - aspect: projection
+    choice: "Plate Carrée (equirectangular), the same as Chapters 6, 8 and 9"
+    why: "Distortion inside the box was measured in Chapter 6 at a few percent; the maps of the series stay comparable"
+    principles: [D27, D28]
+  - aspect: colour
+    choice: "(a) matplotlib twilight, cyclic, twelve classes, one per month, legend as a ring; (b) ColorBrewer Blues, nine classes, breaks 0.05 to 0.5"
+    why: "A circular quantity needs a scheme whose ends meet, so December sits next to January; a ring keeps that order in the legend; R is an ordered magnitude, so a sequential scheme, darker for more concentrated; the cost of twelve classes round one loop of lightness (neighbouring months 7.6 to 11 CIE76 apart, mirrored months told apart by hue alone) is measured and stated"
+    principles: [D15, D40, D13, D19]
+    ledger: [L114, L47]
+  - aspect: layout
+    choice: "double column, 180 x 130 mm, the two maps stacked with their legends at the right; scale bar, north arrow and graticule on the first"
+    why: "The maps are read together, so they share extent and position; stacked, the same place lines up vertically"
+    principles: [D31, D32, D35]
+alternatives:
+  - form: "the arithmetic mean month"
+    why: "Rain from November to February averages to month 6.5, the dry season"
+    principles: [D40]
+    ledger: [L111]
+  - form: "the wettest month (as in Chapter 6)"
+    why: "It gives the peak, not the centre of the season, and hides how concentrated the season is"
+    principles: [D40]
+  - form: "a sequential scheme or a straight colour bar for the month"
+    why: "December and January would get the most different colours although they are neighbours"
+    principles: [D15, D40]
+    ledger: [L114]
+colour_maps:
+  - {name: twilight, kind: cyclic, principles: [D15, D40]}
+  - {name: cb-Blues-9, kind: sequential, principles: [D13, D15]}
+layout: {journal: house, width: double, height_mm: 130}

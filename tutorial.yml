@@ -10,24 +10,236 @@
 # tools/translations.py checks whether that translation is still up to date. Default: source-language.
 
 title:
-  en: "Tutorial template"
-  id: "Templat tutorial"
+  en: "Scientific Figures with Python: Earth Science in Indonesia"
+  id: "Grafik Ilmiah dengan Python: Ilmu Kebumian di Indonesia"
 
 source-language: en
 
-chapters:
-  - slug: 01-first-steps
-    title:
-      en: "First steps"
-      id: "Langkah pertama"
-    summary:
-      en: "A small notebook chapter: a table, a figure and a check, with every box this template provides"
-      id: "Bab notebook kecil: sebuah tabel, sebuah gambar, dan sebuah pemeriksaan, dengan setiap kotak yang disediakan templat ini"
+# Only chapters that have a file in en/ or id/ are listed. A chapter with `part:` begins a new group in the
+# sidebar and in the chapter tables of the home pages. The full plan: temp/scientific-figures-plan.md.
 
-  - slug: 02-writing-a-chapter
+chapters:
+- slug: 01-journal-figure-requirements
+  part:
     title:
-      en: "Writing a chapter"
-      id: "Menulis sebuah bab"
-    summary:
-      en: "The house style: structure, boxes, claims and translation. Written in English only, so the Indonesian side shows a placeholder"
-      id: "Gaya penulisan: struktur, kotak, klaim, dan terjemahan. Baru ditulis dalam bahasa Inggris, sehingga versi Indonesia menampilkan halaman pengganti"
+      en: "I. The figure"
+      id: "I. Gambar"
+    question:
+      en: "What must a figure in a paper do?"
+      id: "Apa yang harus dilakukan gambar dalam makalah?"
+  title:
+    en: "Journal figure requirements"
+    id: "Persyaratan gambar jurnal"
+  summary:
+    en: "What seven journals ask of a figure, and one house profile that meets all of them: 80 or 180 mm wide, all text 7 pt"
+    id: "Apa yang diminta tujuh jurnal dari sebuah gambar, dan satu profil yang memenuhi semuanya: lebar 80 atau 180 mm, semua teks 7 pt"
+- slug: 02-environment-and-style-file
+  title:
+    en: "The Python environment and a style file"
+    id: "Lingkungan Python dan file gaya"
+  summary:
+    en: "Measure matplotlib's defaults, replace them with a style file, and save a figure that is exactly 80 mm wide with its fonts embedded"
+    id: "Ukur bawaan matplotlib, ganti dengan file gaya, dan simpan gambar selebar tepat 80 mm dengan fon tertanam"
+- slug: 03-figure-check-and-reasons
+  title:
+    en: "The figure check and the reasons file"
+    id: "Pemeriksaan gambar dan file alasan"
+  summary:
+    en: "Measure colour maps in CIELAB lightness, simulate colour vision deficiency, and record why every design decision was made"
+    id: "Ukur peta warna dengan kecerahan CIELAB, simulasikan buta warna, dan catat alasan setiap keputusan desain"
+- slug: 04-first-figure-seasonal-cycle
+  title:
+    en: "A first figure: the seasonal cycle of rainfall"
+    id: "Gambar pertama: siklus musiman curah hujan"
+  summary:
+    en: "Monthly rainfall in Jakarta from CHIRPS: from matplotlib's default plot to a figure that passes the check"
+    id: "Curah hujan bulanan Jakarta dari CHIRPS: dari plot bawaan matplotlib sampai gambar yang lolos pemeriksaan"
+- slug: 05-meet-the-rainfall-data
+  part:
+    title:
+      en: "II. Climate: the monsoon, ENSO and the IOD"
+      id: "II. Iklim: monsun, ENSO dan IOD"
+    question:
+      en: "When does it rain in Indonesia, and what changes that?"
+      id: "Kapan hujan turun di Indonesia, dan apa yang mengubahnya?"
+  title:
+    en: "Meet the rainfall data"
+    id: "Mengenal data curah hujan"
+  summary:
+    en: "CHIRPS v3 against a second estimate, AgERA5, at Jakarta, and a histogram of daily rainfall with a bin width chosen from the data"
+    id: "CHIRPS v3 dibandingkan dengan perkiraan kedua, AgERA5, di Jakarta, dan histogram hujan harian dengan lebar bin yang dipilih dari data"
+- slug: 06-monsoon-in-twelve-maps
+  title:
+    en: "The monsoon in twelve maps"
+    id: "Monsun dalam dua belas peta"
+  summary:
+    en: "Mean monthly rainfall over Indonesia, 1991-2020, as small multiples: projection, class breaks, a sequential colour scheme and the map elements, each with its reason"
+    id: "Curah hujan bulanan rata-rata di Indonesia, 1991-2020, sebagai small multiples: proyeksi, batas kelas, skema warna sekuensial dan elemen peta, masing-masing dengan alasannya"
+- slug: 07-enso-and-the-iod
+  title:
+    en: "ENSO and the Indian Ocean Dipole"
+    id: "ENSO dan Dipol Samudra Hindia"
+  summary:
+    en: "NOAA's RONI and DMI indices, El Niño and La Niña seasons reproduced and checked against NOAA's table, and two time series on aligned panels instead of twin y axes"
+    id: "Indeks RONI dan DMI dari NOAA, musim El Niño dan La Niña direproduksi dan dicek terhadap tabel NOAA, serta dua deret waktu pada panel sejajar, bukan dua sumbu y"
+- slug: 08-el-nino-and-la-nina-on-the-map
+  title:
+    en: "El Niño and La Niña on the map"
+    id: "El Niño dan La Niña di peta"
+  summary:
+    en: "Dry-season rainfall composites for El Niño and La Niña years as a percentage of normal, with a diverging colour scheme centred on normal and tested for colour vision deficiency"
+    id: "Komposit curah hujan musim kemarau pada tahun El Niño dan La Niña sebagai persen terhadap normal, dengan skema warna divergen yang berpusat pada normal dan diuji untuk buta warna"
+- slug: 09-correlation-maps-and-many-tests
+  title:
+    en: "Correlation maps and many tests"
+    id: "Peta korelasi dan banyak uji"
+  summary:
+    en: "Correlation of September-November rainfall with ENSO and the IOD, a shuffle experiment showing what local tests mark by chance, and the false discovery rate"
+    id: "Korelasi curah hujan September-November dengan ENSO dan IOD, eksperimen pengacakan yang menunjukkan apa yang ditandai uji lokal karena kebetulan, dan false discovery rate"
+- slug: 10-sst-in-time-and-longitude
+  part:
+    title:
+      en: "III. Ocean: temperature at the surface and below"
+      id: "III. Laut: suhu di permukaan dan di bawahnya"
+    question:
+      en: "How does the ocean around Indonesia change, and how do we draw change in time and space?"
+      id: "Bagaimana laut di sekitar Indonesia berubah, dan bagaimana menggambar perubahan dalam ruang dan waktu?"
+  title:
+    en: "Sea surface temperature in time and longitude"
+    id: "Suhu permukaan laut dalam waktu dan bujur"
+  summary:
+    en: "A Hovmöller diagram of equatorial sea surface temperature through the 1997-98 El Niño, absolute and as anomaly, with the aspect ratio chosen so the slope can be read"
+    id: "Diagram Hovmöller suhu permukaan laut di khatulistiwa selama El Niño 1997-98, nilai mutlak dan anomali, dengan rasio aspek yang dipilih agar kemiringan terbaca"
+- slug: 11-a-temperature-section-from-argo
+  title:
+    en: "A temperature section from Argo floats"
+    id: "Penampang suhu dari pelampung Argo"
+  summary:
+    en: "Sea temperature south of Java from 4570 Argo profiles, as a latitude-pressure section for the wet and the dry season, with the sampling shown and the vertical exaggeration stated"
+    id: "Suhu laut di selatan Jawa dari 4.570 profil Argo, sebagai penampang lintang-tekanan untuk musim hujan dan kemarau, dengan jumlah sampel ditampilkan dan pembesaran vertikal dinyatakan"
+- slug: 12-the-mjo-goes-round-in-circles
+  part:
+    title:
+      en: "IV. Weather: the MJO, wettest days and the calendar"
+      id: "IV. Cuaca: MJO, hari terbasah dan kalender"
+    question:
+      en: "How does rain vary within a season, and how do we draw cycles and many distributions?"
+      id: "Bagaimana hujan berubah dalam satu musim, dan bagaimana menggambar siklus dan banyak distribusi?"
+  title:
+    en: "The MJO goes round in circles"
+    id: "MJO berputar dalam lingkaran"
+  summary:
+    en: "The Wheeler-Hendon phase diagram with equal scales, circular statistics for a phase, and the chance of a heavy-rain day at Jakarta in each MJO phase"
+    id: "Diagram fase Wheeler-Hendon dengan skala sama, statistik sirkular untuk fase, dan peluang hari hujan lebat di Jakarta pada setiap fase MJO"
+- slug: 13-wettest-days-band-by-band
+  title:
+    en: "Wettest days, band by band"
+    id: "Hari terbasah, pita demi pita"
+  summary:
+    en: "The annual maximum daily rainfall across Indonesia in nine bands of latitude, as a ridgeline plot of densities on a log axis"
+    id: "Curah hujan harian maksimum tahunan di Indonesia dalam sembilan pita lintang, sebagai ridgeline plot densitas pada sumbu log"
+- slug: 14-the-calendar-is-a-circle
+  title:
+    en: "The calendar is a circle"
+    id: "Kalender adalah lingkaran"
+  summary:
+    en: "When the wet season is centred and how concentrated it is, as a circular mean of the months, mapped with a cyclic colour scheme and a ring legend"
+    id: "Kapan pusat musim hujan dan seberapa terpusat, sebagai rata-rata sirkular bulan, dipetakan dengan skema warna siklik dan legenda cincin"
+- slug: 15-rain-above-the-river
+  part:
+    title:
+      en: "V. Water: rain and rivers"
+      id: "V. Air: hujan dan sungai"
+    question:
+      en: "How does a river answer the rain, and how do we draw two variables on one time axis?"
+      id: "Bagaimana sungai menanggapi hujan, dan bagaimana menggambar dua variabel pada satu sumbu waktu?"
+  title:
+    en: "Rain above the river"
+    id: "Hujan di atas sungai"
+  summary:
+    en: "Daily rain over the upper Bengawan Solo and modelled river discharge from GloFAS, as a hydrograph with the rain hanging from the top on a shared time axis instead of a second y axis, and the lag between them"
+    id: "Hujan harian di hulu Bengawan Solo dan debit sungai hasil model GloFAS, sebagai hidrograf dengan hujan menggantung dari atas pada sumbu waktu bersama, bukan sumbu y kedua, serta jeda di antara keduanya"
+- slug: 16-how-fast-javas-rivers-answer
+  title:
+    en: "How fast Java's rivers answer"
+    id: "Seberapa cepat sungai-sungai Jawa menjawab"
+  summary:
+    en: "The lag between rain and modelled discharge for the river basins of Java, mapped in four classes after a check that the modelled river is the intended one, with the basins that fail the check hatched rather than hidden"
+    id: "Jeda antara hujan dan debit hasil model untuk DAS di Jawa, dipetakan dalam empat kelas sesudah pemeriksaan bahwa sungai yang dimodelkan memang sungai yang dimaksud, dengan DAS yang gagal pemeriksaan diarsir, bukan disembunyikan"
+- slug: 17-how-much-rain-brings-a-slope-down
+  part:
+    title:
+      en: "VI. Slopes: rain and landslides"
+      id: "VI. Lereng: hujan dan longsor"
+    question:
+      en: "How much rain comes before a landslide, and how do we show a rare event against all the days it did not happen?"
+      id: "Berapa banyak hujan yang mendahului longsor, dan bagaimana menampilkan kejadian langka di antara semua hari ketika kejadian itu tidak terjadi?"
+  title:
+    en: "How much rain brings a slope down"
+    id: "Berapa banyak hujan yang meruntuhkan lereng"
+  summary:
+    en: "A rainfall threshold for landslides on Java from NASA's catalogue and half-hourly IMERG rain: event rainfall against duration on log axes, the 5% frequentist threshold, two published curves, and how the threshold moves with the definition of a rain event"
+    id: "Ambang hujan untuk longsor di Jawa dari katalog NASA dan hujan IMERG setengah-jaman: curah hujan kejadian terhadap durasi pada sumbu log, ambang frekuentis 5%, dua kurva terbitan, dan bagaimana ambang bergeser menurut definisi kejadian hujan"
+- slug: 18-landslide-days-among-all-days
+  title:
+    en: "Landslide days among all days"
+    id: "Hari longsor di antara semua hari"
+  summary:
+    en: "Reported landslide rates on Java by the day's rain, and the landslide days drawn over a background of all days at the same places, by the rain of the day and of the week before"
+    id: "Laju longsor yang dilaporkan di Jawa menurut hujan pada hari itu, dan hari-hari longsor yang digambar di atas latar semua hari di tempat yang sama, menurut hujan pada hari itu dan pada minggu sebelumnya"
+- slug: 19-java-between-a-shallow-sea-and-a-deep-trench
+  part:
+    title:
+      en: "VII. The solid earth: relief and the trench"
+      id: "VII. Bumi padat: relief dan palung"
+    question:
+      en: "How do we draw land and sea floor together, and from which side should the light come?"
+      id: "Bagaimana menggambar daratan dan dasar laut bersama-sama, dan dari sisi mana cahaya harus datang?"
+  title:
+    en: "Java between a shallow sea and a deep trench"
+    id: "Jawa di antara laut dangkal dan palung dalam"
+  summary:
+    en: "Shaded relief of Java's land and sea floor from ETOPO1, with two colour ramps meeting at sea level, class breaks that follow the heights, light from the north-north-west, and the same volcanoes lit from two directions to show relief inversion"
+    id: "Relief berbayang daratan dan dasar laut Jawa dari ETOPO1, dengan dua gradasi warna yang bertemu di muka laut, batas kelas yang mengikuti ketinggian, cahaya dari utara-barat laut, dan gunung-gunung api yang sama disinari dari dua arah untuk menunjukkan inversi relief"
+- slug: 20-the-slab-beneath-java
+  title:
+    en: "The slab beneath Java"
+    id: "Lempeng di bawah Jawa"
+  summary:
+    en: "A map and a true-scale section of the earthquakes beneath Java from the USGS catalogue and Slab2, with depth as lightness on the map and position in the section, default depths drawn apart, and what vertical exaggeration would do to the slab's angle"
+    id: "Peta dan penampang berskala sebenarnya dari gempa-gempa di bawah Jawa, dari katalog USGS dan Slab2, dengan kedalaman sebagai kecerahan di peta dan posisi di penampang, kedalaman bawaan digambar terpisah, dan apa yang akan dilakukan eksagerasi vertikal pada sudut lempeng"
+- slug: 21-is-the-third-dimension-worth-it
+  title:
+    en: "Is the third dimension worth it?"
+    id: "Apakah dimensi ketiga sepadan?"
+  summary:
+    en: "A 3D view of the earthquakes beneath Java, measured for what it does to distance and depth on the page, set against seven true-scale sections along the trench that show how the slab changes from west to east"
+    id: "Tampilan 3D gempa-gempa di bawah Jawa, diukur untuk melihat apa yang dilakukannya pada jarak dan kedalaman di halaman, dibandingkan dengan tujuh penampang berskala sebenarnya di sepanjang palung yang menunjukkan bagaimana lempeng berubah dari barat ke timur"
+- slug: 22-one-colour-one-meaning
+  part:
+    title:
+      en: "VIII. The figure set: one paper, one journal"
+      id: "VIII. Rangkaian gambar: satu makalah, satu jurnal"
+    question:
+      en: "What has to stay the same when figures are read together, and what changes when the journal does?"
+      id: "Apa yang harus tetap sama ketika gambar dibaca bersama, dan apa yang berubah ketika jurnalnya berganti?"
+  title:
+    en: "One colour, one meaning"
+    id: "Satu warna, satu makna"
+  summary:
+    en: "A check that reads every colour a set of figures draws from the saved files and reports colours that mean two things, run on the figures of one paper on Java and on the whole tutorial"
+    id: "Pemeriksaan yang membaca setiap warna yang digambar sebuah rangkaian gambar dari file yang tersimpan dan melaporkan warna yang bermakna ganda, dijalankan pada gambar-gambar satu makalah tentang Jawa dan pada seluruh tutorial"
+- slug: 23-one-set-several-journals
+  title:
+    en: "One set, several journals"
+    id: "Satu rangkaian, beberapa jurnal"
+  summary:
+    en: "The figures of one paper checked against Nature, Nature Communications, Elsevier, Copernicus and AGU, what scaling the files would do to their text and lines, and one figure redrawn for three journals from its code"
+    id: "Gambar-gambar satu makalah diperiksa terhadap Nature, Nature Communications, Elsevier, Copernicus, dan AGU, apa yang akan terjadi pada teks dan garisnya bila file diskalakan, dan satu gambar digambar ulang untuk tiga jurnal dari kodenya"
+- slug: 24-before-you-submit
+  title:
+    en: "Before you submit"
+    id: "Sebelum mengirim"
+  summary:
+    en: "A test that captions name every panel, and one call that checks a paper's figures against its journal and against each other and writes their captions, decisions and sources into one file"
+    id: "Uji bahwa keterangan gambar menyebut setiap panel, dan satu panggilan yang memeriksa gambar-gambar sebuah makalah terhadap jurnalnya dan terhadap satu sama lain, lalu menulis keterangan, keputusan, dan sumbernya ke dalam satu file"

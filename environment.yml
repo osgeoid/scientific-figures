@@ -1,14 +1,22 @@
 # Environment for running the chapters. Create it with:  conda env create -f environment.yml
-# (or mamba / micromamba). Add the packages your own chapters need, and record the versions you tested.
-# The example chapter was run on Windows 11 with Python 3.14, pandas 3.1.1 and matplotlib 3.11.2.
-name: tutorial
+# (or mamba / micromamba).
+# Tested on Windows 11 with Python 3.14.10, numpy 2.5.4, pandas 3.1.1, matplotlib 3.11.2, pyyaml 6.0.3,
+# xarray 2026.9.0, netCDF4 1.7.4, cartopy 0.26.0, shapely 2.2.0, pyproj 3.7.2 and scipy 1.18.1.
+name: scientific-figures
 channels:
   - conda-forge
 dependencies:
   - python>=3.11
+  - numpy
   - pandas
-  - matplotlib
+  - matplotlib>=3.8
   - pyyaml
+  - xarray
+  - netcdf4
+  - scipy
+  - cartopy
+  - shapely>=2
+  - pyproj
   - jupyterlab
   - ipykernel
   - nbformat

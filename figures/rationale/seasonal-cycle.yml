@@ -1,0 +1,46 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: seasonal-cycle
+chapter: 4
+kind: chart
+question: "In which months does it rain in Jakarta, and how much does a month vary from one year to the next?"
+message: "Rain peaks in January and February and is lowest from July to September, and the same month can bring several times as much rain in one year as in another."
+caption: >
+  Monthly rainfall at the CHIRPS v3 grid cell centred at 6.125 S, 106.825 E (Jakarta), 1981-2025. Each
+  grey dot is one month of one year (45 per month, spread sideways so they do not overlap); the black line
+  joins the monthly medians. Monthly totals are sums of the CHIRPS v3 dekadal estimates (Climate Hazards
+  Center, doi:10.15780/G2JQ0P).
+data:
+  - what: "CHIRPS v3 monthly rainfall at one 0.05 degree grid cell, 1981-2025, summed from dekads"
+    ledger: [L89, L90]
+  - what: "monthly medians and the banked aspect ratio, computed in Chapter 4"
+    measured: "Chapter 4, sections 1 and 4"
+decisions:
+  - aspect: form
+    choice: "every year's value as a dot, with the monthly median as a line through them"
+    why: "Position on a common scale is read most accurately; showing all 45 values per month keeps the spread and the skew of the dry months, which a mean bar hides"
+    principles: [D1, D8]
+    ledger: [L15, L28]
+  - aspect: axes
+    choice: "rainfall axis from 0 to 800 mm, months as three-letter labels, plot area 1.06 times as tall as it is wide"
+    why: "Zero is a real limit for rainfall and the dry months reach it, so the axis shows it; the aspect ratio banks the four largest month-to-month changes, the end of the wet season (February to March) and its return (September to December), to an average of 45 degrees"
+    principles: [D9, D6]
+    ledger: [L24, L25]
+  - aspect: colour
+    choice: "dots in grey #767676, median line and its points in black, labels written on the plot instead of a legend"
+    why: "The grey keeps the dots behind the median while still meeting 3:1 against white (4.5:1); the labels sit next to what they name, so no legend box is needed"
+    principles: [D42, D12]
+  - aspect: layout
+    choice: "one panel, single column, 80 x 80 mm, all text 7 pt"
+    why: "A seasonal cycle of one place is one comparison and fits one column at the printed size"
+    principles: [D32, D33]
+alternatives:
+  - form: "bars of the monthly mean (matplotlib's usual first plot)"
+    why: "A bar shows one number per month; the means of the dry months sit well above their medians because a few wet years pull them up, and the year-to-year spread is lost"
+    principles: [D8, D1]
+    ledger: [L28]
+  - form: "a box plot per month"
+    why: "A box summarises 45 values as five; with this few values every year can be shown, and readers outside statistics read dots without a key"
+    principles: [D8]
+    ledger: [L28]
+colour_maps: []
+layout: {journal: house, width: single, height_mm: 80}

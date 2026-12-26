@@ -1,0 +1,68 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: enso-composites
+chapter: 8
+kind: map
+question: "How much rain does Indonesia get in the dry season of El Niño and of La Niña years, compared with normal?"
+message: "In June-November El Niño leaves most of Indonesia drier than normal and La Niña leaves it wetter."
+caption: >
+  Composite seasonal rainfall as a percentage of the 1991-2020 normal, CHIRPS v3 (Climate Hazards Center,
+  doi:10.15780/G2JQ0P) at 0.25 degree, 1981-2025: (a, b) seasons NOAA CPC classes as El Niño by the Relative
+  Oceanic Niño Index, (c, d) as La Niña; (a, c) June-August, (b, d) September-November; the number of
+  seasons in each composite is in the title. Classes follow BMKG's rainfall-character classes; colours are
+  ColorBrewer BrBG, seven classes. Plate Carrée projection; coastlines from Natural Earth.
+data:
+  - what: "CHIRPS v3 monthly rainfall 1981-2025, averaged to 0.25 degree by data/make_chirps3_idn.py, summed to seasons"
+    ledger: [L89]
+  - what: "El Niño and La Niña seasons as classed by NOAA CPC"
+    ledger: [L98, L104]
+  - what: "normal = mean seasonal total 1991-2020"
+    ledger: [L77]
+  - what: "shares of cells by class and season, computed in Chapter 8"
+    measured: "Chapter 8, section 2"
+decisions:
+  - aspect: form
+    choice: "four composite maps in a two by two grid: phase in rows, season in columns"
+    why: "Small multiples put the two phases and the two seasons side by side, so the mirror between El Niño and La Niña and the similarity of the two seasons can be seen at once"
+    principles: [D3]
+    ledger: [L19]
+  - aspect: projection
+    choice: "Plate Carrée, extent 94-142 E, 12 S-7 N, as in Chapter 6"
+    why: "Distortion over Indonesia is at most 4.5% in any cylindrical projection (measured in Chapter 6); the data grid is drawn without resampling"
+    principles: [D27, D28]
+    ledger: [L66]
+  - aspect: classes
+    choice: "seven classes of percent of normal: 0-30, 30-50, 50-85, 85-115, 115-150, 150-200, above 200; one legend for all panels"
+    why: "BMKG's rainfall-character classes, with normal (85-115%) as the middle class; maps compared share one set of breaks"
+    principles: [D24, D25]
+    ledger: [L56, L62]
+  - aspect: colour
+    choice: "ColorBrewer BrBG, seven classes, centred on the normal class; brown for drier, blue-green for wetter"
+    why: "A departure has a meaningful middle and two directions, so the scheme is diverging and centred on 100% of normal; the arms mirror in lightness (40.4 and 38.4 L*) and the ends stay at least 44 CIE76 apart in every simulated colour-vision view"
+    principles: [D15, D17, D19, D18]
+    ledger: [L42, L43, L45, L47]
+  - aspect: reference period
+    choice: "normal over 1991-2020, stated in the legend and caption"
+    why: "A departure means nothing without the period it departs from"
+    principles: [D39]
+    ledger: [L77]
+  - aspect: map elements
+    choice: "scale bar and north arrow on panel a; degree labels on the outer panels; projection and sources in the caption"
+    why: "A map gives its scale, north, coordinate system, sources and legend; all panels share them"
+    principles: [D31]
+    ledger: [L10, L12]
+  - aspect: layout
+    choice: "double column, 180 x 95 mm, panels a to d with phase, season and number of years as titles"
+    why: "Designed at the printed width; the number of seasons belongs with each composite"
+    principles: [D32, D35]
+alternatives:
+  - form: "differences in millimetres instead of percent of normal"
+    why: "Millimetres would be dominated by the wet areas and hide the dry south-east; percent follows BMKG's reporting, at the cost of large percentages for small dry-season totals, which the text states"
+    principles: [D24]
+    ledger: [L56]
+  - form: "a diverging scheme centred on the middle of the data range"
+    why: "The middle of the range has no meaning; centring on 100% makes white mean normal"
+    principles: [D17]
+    ledger: [L45]
+colour_maps:
+  - {name: cb-BrBG-7, kind: diverging, principles: [D15, D17, D19]}
+layout: {journal: house, width: double, height_mm: 95}

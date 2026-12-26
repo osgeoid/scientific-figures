@@ -3,6 +3,7 @@ Turn the chapters' fixed lead-ins into Quarto callout boxes at render time, in b
 
   At a glance / Sekilas                         -> tip box titled with the lead-in (its list goes inside)
   Learning objectives. / Tujuan pembelajaran.   -> note box titled with the lead-in (its list goes inside)
+  Why this figure. / Mengapa gambar ini.        -> the same, for a figure's reasons (figkit.show_reasons)
   Look before moving on. / Lihat dulu ...       -> light box, paragraph kept as written
   Slow cell / Sel lambat                         -> warning box, paragraph kept as written
   Before running / Sebelum menjalankan,
@@ -15,6 +16,8 @@ their translation fingerprints do not change. A lead-in is the bold text that op
 local TITLED = {
   ["At a glance"] = "tip", ["Sekilas"] = "tip",
   ["Learning objectives."] = "note", ["Tujuan pembelajaran."] = "note",
+  ["Why this figure."] = "note", ["Mengapa gambar ini."] = "note",
+  ["In preparation."] = "warning", ["Sedang disiapkan."] = "warning",
 }
 local KEPT = {
   ["Look before moving on."] = "look", ["Lihat dulu sebelum lanjut."] = "look",

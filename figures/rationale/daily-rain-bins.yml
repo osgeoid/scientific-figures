@@ -1,0 +1,46 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: daily-rain-bins
+chapter: 5
+kind: chart
+question: "How is daily rainfall on wet days distributed in Jakarta, and how much does the answer depend on the histogram's bin width?"
+message: "Most wet days bring a few millimetres and a few bring tens; ten default bins put almost all wet days in the first bar and hide that shape."
+caption: >
+  Daily rainfall on wet days (at least 1 mm) at Jakarta in CHIRPS v3, 22 years (2000-2019, 2023, 2024; 5001
+  days), as histograms with (a) matplotlib's default 10 bins, (b) Scott's bin width and (c) the
+  Freedman-Diaconis bin width. Heights are days per mm of rainfall, so panels with different bin widths share
+  one scale. CHIRPS v3 daily (rnl), 0.05 degree cell centred at 6.125 S, 106.825 E (doi:10.15780/G2JQ0P).
+data:
+  - what: "CHIRPS v3 daily rainfall at the Jakarta cell, wet days of at least 1 mm"
+    ledger: [L89, L91, L94, L95]
+  - what: "bin widths from the data, computed in Chapter 5 with numpy.histogram_bin_edges"
+    measured: "Chapter 5, section 4"
+decisions:
+  - aspect: form
+    choice: "histograms of the same wet days with three bin widths: the default and the two rules"
+    why: "A histogram's shape depends on its bin width; showing the default beside two rules that set the width from the data shows what the default hides"
+    principles: [D26, D8]
+    ledger: [L63, L65]
+  - aspect: axes
+    choice: "height as days per mm of rainfall, on one axis shared by the three panels; rainfall axis 0 to 110 mm"
+    why: "Counts per bin grow with the bin width, so counts would make the panels look different for that reason alone; days per mm puts all three on one scale, and bars start at zero"
+    principles: [D1, D3, D9]
+    ledger: [L19, L31]
+  - aspect: colour
+    choice: "bars in grey #767676, no outlines"
+    why: "One series needs one colour; the grey meets 3:1 against white"
+    principles: [D42]
+  - aspect: layout
+    choice: "three panels in one row, double column, 180 x 55 mm, labelled a, b, c, each titled with its bin count and width"
+    why: "Small multiples side by side at the printed width, with the number that differs between them written on each"
+    principles: [D3, D32, D35]
+alternatives:
+  - form: "a smooth density curve (kernel density estimate)"
+    why: "It replaces the bin width with a bandwidth that must be chosen in the same way, and draws density below 1 mm where wet days by definition have none"
+    principles: [D26]
+    ledger: [L63]
+  - form: "one histogram with a single chosen bin width"
+    why: "The figure's point is the choice itself; the reader sees what each width shows only by comparison"
+    principles: [D26, D3]
+    ledger: [L63, L19]
+colour_maps: []
+layout: {journal: house, width: double, height_mm: 55}

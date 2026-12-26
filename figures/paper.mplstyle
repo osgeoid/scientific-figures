@@ -1,0 +1,54 @@
+# House style for paper figures. Chapter 2 explains every line; the reasons are in Appendix A (D-numbers).
+# Use with figkit.use_style(), or plt.style.use("figures/paper.mplstyle").
+
+# Type (D33): one sans-serif family; all text 7 pt, the smallest size every target journal accepts and the
+# largest Nature allows (figures/journals.yml). Fallbacks for systems without Arial.
+font.family: sans-serif
+font.sans-serif: Arial, Helvetica, Liberation Sans, DejaVu Sans
+font.size: 7
+axes.titlesize: 7
+axes.labelsize: 7
+xtick.labelsize: 7
+ytick.labelsize: 7
+legend.fontsize: 7
+legend.title_fontsize: 7
+figure.titlesize: 7
+figure.labelsize: 7
+mathtext.default: regular
+axes.titlelocation: left
+
+# Lines (D41): nothing thinner than 0.5 pt, twice Nature's 0.25 pt minimum.
+axes.linewidth: 0.5
+lines.linewidth: 1.0
+lines.markersize: 3
+patch.linewidth: 0.5
+hatch.linewidth: 0.5
+grid.linewidth: 0.5
+xtick.major.width: 0.5
+ytick.major.width: 0.5
+xtick.minor.width: 0.5
+ytick.minor.width: 0.5
+xtick.major.size: 2.5
+ytick.major.size: 2.5
+xtick.minor.size: 1.5
+ytick.minor.size: 1.5
+
+# Ink that carries no data (D12): no top and right frame lines, no legend box.
+axes.spines.top: False
+axes.spines.right: False
+legend.frameon: False
+
+# Colour (D13, D20): a perceptually uniform default map, and the Wong palette Nature recommends for
+# categories (ledger L4), in the order Nature lists it.
+image.cmap: viridis
+axes.prop_cycle: cycler('color', ['000000', 'E69F00', '56B4E9', '009E73', 'F0E442', '0072B2', 'D55E00', 'CC79A7'])
+
+# Output (D32, D34): the size set in code is the size on paper, so no tight bounding box; fonts embedded as
+# TrueType (Type 42), never as Type 3 outlines; raster output at 600 dpi.
+figure.constrained_layout.use: True
+figure.dpi: 150
+savefig.dpi: 600
+savefig.bbox: standard
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none

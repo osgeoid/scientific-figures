@@ -1,0 +1,4 @@
+# The figures one paper on rain, rivers and landslides on Java would use (Chapter 22).
+title: "Rain, rivers and landslides on Java"
+figures: [monsoon-twelve-maps, enso-composites, rx1day-ridgeline, solo-hydrograph, java-basin-lag,
+          java-landslide-threshold, landslide-days-among-all-days]

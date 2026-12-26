@@ -1,0 +1,62 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: java-landslide-threshold
+chapter: 17
+kind: chart
+question: "How much rain, over how long, came before the landslides reported on Java, and what is the least amount that is followed by landslides?"
+message: "With a 12 hour dry gap the 5% threshold is E = 0.55 D^0.87 (E in mm, D in h); nearly all Java events lie below Caine's curve and about one in seven below the global minimum of Guzzetti et al.; changing the dry gap moves the threshold by a factor of about two."
+caption: >
+  (a) Cumulated event rainfall E against event duration D for 149 landslide reports on Java, 2007-2018, from the
+  NASA Global Landslide Catalog (location accuracy 10 km or better), with rain from the nearest 0.1 degree cell of
+  IMERG Final V07 half-hourly data; events separated by at least 12 dry hours, wet half-hours at least 0.1 mm, cut
+  at the end of the local landslide day (UTC+7), at least 1 mm. Solid dark blue: the 5% frequentist threshold T5;
+  dashed grey: Caine (1980); dotted black: Guzzetti et al. (2008), global minimum; each over its range of D.
+  (b) Residuals from the least-squares line in log10 units: histogram (Freedman-Diaconis bins), kernel density
+  (black) and fitted Gaussian (dashed dark blue); the vertical line is the Gaussian's 5% point. (c) T5 for dry gaps of
+  3, 6, 12 and 24 hours.
+data:
+  - what: "IMERG Final V07 half-hourly rain at the landslide reports, made by data/make_landslide_imerg.py"
+    ledger: [L129, L130]
+  - what: "NASA COOLR landslide reports, Global Landslide Catalog, made by data/make_coolr_indonesia.py"
+    ledger: [L120, L128]
+  - what: "Event definition and the frequentist method"
+    ledger: [L131, L124, L121, L132]
+  - what: "Published thresholds for comparison"
+    ledger: [L126, L127]
+  - what: "Dry-spell statistics, triggering events, threshold parameters, bootstrap and sensitivity, computed in Chapter 17"
+    measured: "Chapter 17, sections 1 to 3"
+decisions:
+  - aspect: form
+    choice: "a scatter of every triggering event with the threshold and two published curves drawn over it; beside it the residual distribution the threshold comes from, and the threshold under four event definitions"
+    why: "The threshold is a line under a cloud of 149 events; showing the events lets the reader see where the line rests on few of them, and the two side panels show how it was derived and how much one method choice moves it"
+    principles: [D8, D1]
+  - aspect: axes
+    choice: "E and D on logarithmic axes from 0.5 to 1000, ticks at powers of ten, labelled with the variable and unit; the same limits in panels a and c; the residual histogram from zero density"
+    why: "Both variables span more than two orders of magnitude and the threshold is a power law, straight on log-log axes; equal limits let panels a and c be compared; bars start at zero"
+    principles: [D11, D9]
+    ledger: [L32]
+  - aspect: bins
+    choice: "Freedman-Diaconis bins for the residual histogram, with the kernel density and the fitted Gaussian over it"
+    why: "Bin width from the data rather than a default; the density and the Gaussian are the two curves the method compares"
+    principles: [D26]
+  - aspect: colour
+    choice: "T5 solid dark blue (#084a91), Caine dashed grey (#767676), Guzzetti dotted black, each labelled at its end; in panel c four blues from light to dark (#4a98c9, #2070b4, #084a91, #08306b) for gaps of 3 to 24 hours, each labelled; the residual histogram outlined in grey (#767676)"
+    why: "The three curves differ in colour, line style and label, so none depends on hue; the four gaps are ordered, so their colours are ordered in lightness; every line keeps at least 3:1 contrast with white and every pair of colours differs by at least 10 CIE76 units in normal and simulated colour vision deficient views; text is black or the dark blue, 8.8:1; the threshold is an amount of rain and keeps the blue of rain, and orange is left to landslides, as in the other figures of Parts V and VI"
+    principles: [D20, D15, D42, D25]
+    ledger: [L4, L51]
+  - aspect: layout
+    choice: "double column, 180 x 80 mm; the scatter widest, the residuals narrow in the middle, the sensitivity at the right; panels lettered a to c"
+    why: "The scatter carries the message; the residual panel needs only one axis of detail"
+    principles: [D32, D35]
+alternatives:
+  - form: "intensity against duration, as Caine drew it"
+    why: "The same threshold, since the residuals are identical, but I = E/D makes part of the downward trend arithmetic; event rainfall avoids the conversion"
+    principles: [D11]
+    ledger: [L132]
+  - form: "linear axes"
+    why: "Events of 1 mm and of 700 mm on one linear axis would push most of the cloud into a corner, and the power law would curve"
+    principles: [D11]
+  - form: "the threshold line alone, without the events"
+    why: "It would hide that the threshold rests on few events at short and long durations"
+    principles: [D8]
+colour_maps: []
+layout: {journal: house, width: double, height_mm: 80}

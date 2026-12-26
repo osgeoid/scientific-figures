@@ -1,0 +1,7 @@
+# Every data figure of the tutorial, Chapters 4 to 21, as if it were one paper (Chapter 22). Left out: the
+# demonstrations drawn to fail or to be rejected (kovesi-test-image, lightness-profiles, twin-axis-trap, java-slab-3d).
+title: "Every data figure of the tutorial"
+figures: [seasonal-cycle, monsoon-twelve-maps, enso-iod-indices, enso-composites, son-correlation-maps,
+          sst-hovmoller, argo-java-section, mjo-phase, rx1day-ridgeline, wet-season-timing, chirps-agera5-monthly,
+          daily-rain-bins, solo-hydrograph, java-basin-lag, java-landslide-threshold, landslide-days-among-all-days,
+          java-relief, java-trench-section, java-slab-sections]

@@ -6,15 +6,16 @@ Build the "At a glance" box of a chapter from its front matter, in the page's la
     needs: "Chapter 1 completed"    -> You need / Yang Anda perlukan
     time: "about 2 minutes"         -> Time to run / Waktu eksekusi
     level: "beginner"               -> Level / Tingkat
+    principles: "D13, D19"          -> Principles taught / Prinsip yang diajarkan (Appendix A)
 
-Any of the four can be left out or left empty. The box goes right after the chapter's first heading.
+Any of them can be left out or left empty. The box goes right after the chapter's first heading.
 ]]
 
 local LABELS = {
-  en = {title = "At a glance", build = "You will build", needs = "You need", time = "Time to run", level = "Level"},
-  id = {title = "Sekilas", build = "Yang akan Anda bangun", needs = "Yang Anda perlukan", time = "Waktu eksekusi", level = "Tingkat"},
+  en = {title = "At a glance", build = "You will build", needs = "You need", time = "Time to run", level = "Level", principles = "Principles taught"},
+  id = {title = "Sekilas", build = "Yang akan Anda bangun", needs = "Yang Anda perlukan", time = "Waktu eksekusi", level = "Tingkat", principles = "Prinsip yang diajarkan"},
 }
-local ORDER = {"build", "needs", "time", "level"}
+local ORDER = {"build", "needs", "time", "level", "principles"}
 
 function Pandoc(doc)
   local g = doc.meta.glance

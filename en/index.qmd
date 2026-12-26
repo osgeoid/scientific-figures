@@ -1,38 +1,163 @@
 ---
-title: "Tutorial template"
-description: "A starting point for an OSGeo Indonesia tutorial: a bilingual website of executed notebooks."
+title: "Scientific Figures with Python: Earth Science in Indonesia"
+description: "Figures for journal papers in Python, each with its design reasons and the sources behind them, on Indonesian earth science data."
 toc: false
 ---
 
-# Tutorial template
-
-<!-- A hero image, as on the home pages of the other OSGeo Indonesia tutorials: a strip 1800 x 517 px drawn from
-the tutorial's own data by a script (figures/hero.py in those repositories), saved as assets/hero/hero.webp. Put a
-line under the title such as the one below, take out the comment marks, and give the image a caption that says
-what it shows and where the data come from, and a fig-alt for readers who cannot see it.
+# Scientific Figures with Python: Earth Science in Indonesia
 
 ::: {.lead}
-One line on what the tutorial does
+Figures for journal papers, each with its reasons, on Indonesian data
 :::
 
-![What the image shows, its data and their source.](../assets/hero/hero.webp){.hero fig-alt="What a reader would see."}
--->
+![Java between the shallow Java Sea and the Indian Ocean, from ETOPO1 at 1 arc-minute (ledger L133, L134), drawn as in Chapter 19: land in nine classes of ColorBrewer YlOrBr from the coast to above 2500 m, sea in nine classes of Blues, both darker away from sea level, lit from the north-north-west with a vertical exaggeration of 10.](../assets/hero/hero.webp){.hero fig-alt="A long horizontal map of Java, from its western tip on the left to Bali and the west of Lombok on the right. The island is pale yellow along its coasts and orange to dark brown in a chain of volcano peaks along its length. North of the island the Java Sea is almost white, very shallow. South of it the sea floor falls away through bands of light to dark blue."}
 
-This is the starting point for a tutorial by OSGeo Indonesia. It is a website of chapters, each a Jupyter
-notebook shown with its outputs or a plain page, in English, in Bahasa Indonesia or in both. Replace this
-page with an introduction to your own tutorial: what it teaches, who it is for, and what readers need
-before they start.
+This tutorial makes figures for journal papers with Python and matplotlib, on real data about Indonesia. It starts
+with rain: the monsoon, ENSO and the Indian Ocean Dipole, the ocean around the islands and the days of the MJO. It
+follows the rain into rivers and onto slopes that slide, then turns to the solid earth under Java, and ends with the
+figures of one paper read together and sent to a journal.
+
+Every figure comes with its **reasons**: why this form, why these colours, why this size and this projection. Each
+reason names a principle from research on perception and cartography, and each principle names a source that was
+read. A script checks each finished figure against a journal's requirements and against its reasons, and the
+figure is not done until the check passes.
+
+**Who it is for.** Researchers and students in earth and environmental science who already make plots in Python and
+want figures that a journal accepts and a reader cannot misread. You should be able to read and run a Jupyter notebook.
+
+## What makes it different
+
+- **Every figure carries its reasons.** A reasons file next to each figure records each design decision, the
+  principle behind it and the alternatives rejected. `figures/check_figure.py` refuses a figure whose file is
+  missing a reason or cites a source that has not been read.
+- **Checked, not eyeballed.** The same check measures size, type, line widths, fonts, resolution, colour maps,
+  contrast and colour-blind safety on the saved file. Part VIII adds a check for a set of figures (one colour, one
+  meaning) and against five journals.
+- **Designed at the final size.** Figures are drawn in millimetres for one or two journal columns, with 7 pt text,
+  so nothing is scaled after the fact.
+- **Real data, one country.** CHIRPS rainfall, sea temperature, Argo floats, GloFAS rivers, NASA landslide reports,
+  IMERG, ETOPO1 relief and the USGS earthquake catalogue, all over Indonesia, all included in the repository.
+- **Every number has a source.** Every number in the text is a cell output of the same chapter or a row of the
+  sources page, which says how it was measured or where it was read.
+- **Rejected figures are shown too.** A twin-axis chart (Chapter 7) and a 3D view (Chapter 21) are drawn, measured
+  and set aside, with the reason.
+
+## What this tutorial is, and is not
+
+- **A course in figures, not a climate or hazard assessment.** The analyses are real but brief, chosen to need a
+  particular kind of figure. They do not forecast rain, floods, landslides or earthquakes, and they are not an
+  official source.
+- **Models and reports are named as such.** River discharge comes from the GloFAS model, not from gauges
+  (Chapter 15); landslides come from reports compiled from the news (Chapter 17). Each chapter says what its data
+  can and cannot show.
+- **The checks test what they measure.** A figure can pass every test and still mislead; the reasons are written
+  down so that a reader can argue with them (Chapter 24).
+- **One plotting library.** Everything is drawn with matplotlib and cartopy. The principles carry over to other
+  tools; the code does not.
+
+## Software
+
+| Software | What it does here |
+|---|---|
+| Python with matplotlib | every figure; `figures/paper.mplstyle` sets the house style |
+| cartopy | map projections, coastlines and degree labels |
+| NumPy, pandas, SciPy, xarray and netCDF4 | reading and reducing the data in `data/` |
+| `figures/figkit` | the shared code of the chapters: figure sizes, palettes, panel labels, saving, the figure check, the set check and the submission report |
+| Jupyter | the chapters are executed notebooks |
+
+## The workflow
+
+Each box is a result. Each arrow carries the chapters that take the step.
+
+```{mermaid}
+%%{init: {"theme": "neutral"}}%%
+flowchart TB
+  S["Python and open data on Indonesia"] -->|Ch 1 to 4| A["A figure a journal accepts<br/>sizes, a style file, a check, a reasons file"]
+  A -->|Ch 5 to 9| B["Rain in Indonesia<br/>the monsoon, ENSO and the IOD on maps"]
+  B -->|Ch 10 to 14| C["Ocean and weather<br/>sea temperature, Argo, the MJO, wettest days, the wet season"]
+  C -->|Ch 15 to 18| D["Rain on the ground<br/>rivers that answer, slopes that slide"]
+  D -->|Ch 19 to 21| E["The solid earth<br/>relief, the trench, the slab beneath Java"]
+  E -->|Ch 22 to 24| F["The figures of one paper<br/>one colour, one meaning; any journal; ready to submit"]
+```
 
 ## Chapters
 
 {{< include _chapters.md >}}
 
-A chapter written in one language only still appears in the other language's list, on a short page that
-links to the version that exists.
+All 24 chapters are ready, in eight parts. Each opens with "At a glance": what it builds, what it needs from the
+chapters before it, and how long its notebook takes to run: about a minute or less for every chapter when tested. Each
+part answers one question, from what a figure in a paper must do to what changes when the journal does.
 
 ## Before you start
 
-- **Software:** the environment in [`environment.yml`](https://github.com/osgeoid/tutorial-template/blob/main/environment.yml).
-- **Data:** the first chapter uses a small file in `sample-data/`, included in the repository.
-- **The notebooks:** each chapter is shown with the outputs of the author's run. The "View source" link at the
-  foot of each page opens it on GitHub, where you can download it and run it yourself.
+- **Software:** the conda environment in
+  [`environment.yml`](https://github.com/osgeoid/scientific-figures/blob/main/environment.yml):
+  `conda env create -f environment.yml`.
+- **Tested on:** Windows 11 with Python 3.14.10, matplotlib 3.11.2, cartopy 0.26.0, xarray 2026.9.0 and pandas
+  3.1.1. The notebooks have not been run on macOS or Linux yet.
+- **Data:** everything the chapters read is in `data/` of the repository, about 13 MB, with the scripts that made
+  each file. The only download is the Natural Earth coastlines, a few MB, which cartopy fetches the first time a
+  map is drawn (Chapter 6).
+- **Order:** run Part I first; it sets up the style file, the check and the reasons files every later chapter uses.
+  Part VIII reads the saved figures of the chapters before it, so run those first.
+- **The notebooks:** each chapter is shown with the outputs of the author's run, and each ends with a checkpoint
+  that stops with an error if its results are not what the chapter states. The "View source" link at the foot of
+  each page opens it on GitHub.
+
+## Where the numbers come from
+
+Every number and fact in the chapters comes from a cell output of the same chapter or from a row of the
+[sources page](sources.qmd), which says how it was measured, with which script, or where and when it was read.
+The 44 design principles are listed by theme in [Appendix A](principles.qmd), each with its sources, the chapter
+that teaches it and the figures that apply it. All 27 figures of the tutorial have a reasons file, and all pass
+their check.
+
+## Data credits
+
+- **Rainfall:** Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, doi:10.15780/G2JQ0P; CC BY 4.0
+  (ledger L89). Chapters 4 to 6, 8, 9 and 12 to 16.
+- **Rainfall for comparison:** Copernicus Climate Change Service, AgERA5, doi:10.24381/cds.6c68c9bb; CC BY
+  (ledger L92). Chapter 5.
+- **Half-hourly rainfall:** NASA GES DISC, GPM IMERG Final V07, doi:10.5067/GPM/IMERG/3B-HH/07; CC0 (ledger L129).
+  Chapters 17, 18 and 23.
+- **Climate indices:** NOAA Climate Prediction Center, RONI and ONI (ledger L98, L104); NOAA PSL, Dipole Mode
+  Index from HadISST1.1 (ledger L99); Bureau of Meteorology, RMM index of the MJO (ledger L110). Chapters 7 to 9,
+  12 and 15.
+- **Sea temperature:** NOAA NCEI, OISST v2.1, via NOAA PSL (ledger L101). Chapter 10.
+- **Ocean profiles:** the International Argo Program and the national programs that contribute to it,
+  doi:10.17882/42182; freely available (ledger L108). Chapter 11.
+- **River discharge:** Copernicus Emergency Management Service, GloFAS version 4, served by the Open-Meteo Flood
+  API; CC BY 4.0, credit Open-Meteo.com (ledger L115, L116). Chapters 15 and 16.
+- **River basins:** HydroSHEDS, HydroBASINS and HydroRIVERS, © World Wildlife Fund, Inc., used under the
+  HydroSHEDS licence (ledger L118, L119; notice in `data/hydrosheds-notice.txt`). Chapter 16.
+- **Landslides:** NASA Cooperative Open Online Landslide Repository (COOLR), with NASA's Global Landslide Catalog,
+  under NASA's permission to use and distribute (ledger L120; copy in `data/coolr-permission.txt`). Chapters 17,
+  18 and 23.
+- **Relief:** NOAA NCEI, ETOPO1 Ice Surface (Amante and Eakins 2009, doi:10.7289/V5C8276M); free to use and
+  redistribute, not for legal use (ledger L133, L134). Chapters 19 to 21.
+- **Earthquakes and slabs:** U.S. Geological Survey, ComCat catalogue and Slab2 (Hayes 2018, doi:10.5066/F7PV6JNV);
+  public domain (ledger L136, L137, L140). Chapters 20 and 21.
+- **Coastlines:** Natural Earth; public domain (ledger L96).
+
+The sources, dates and terms of each file are on the [sources page](sources.qmd) and in
+[LICENSE-CONTENT.md](https://github.com/osgeoid/scientific-figures/blob/main/LICENSE-CONTENT.md).
+
+## Bahasa Indonesia
+
+The tutorial is written in English first, and all 24 chapters are also in the
+[Indonesian edition](../id/index.qmd). Figure labels and the reasons shown under each figure stay in English there,
+so that both editions share one set of figures; when a chapter changes here, its translation follows.
+
+## Repository
+
+Source, issues and history: [github.com/osgeoid/scientific-figures](https://github.com/osgeoid/scientific-figures).
+Corrections and translations are welcome: see
+[how to contribute](https://github.com/osgeoid/scientific-figures/blob/main/CONTRIBUTING.md).
+Maintainer: Benny Istanto. Part of the tutorials of [OSGeo Indonesia](https://osgeo.id/).
+
+## Licence and citation
+
+Code under the [Mozilla Public License 2.0](https://github.com/osgeoid/scientific-figures/blob/main/LICENSE),
+text and figures under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data keep their own terms, listed above and on
+the [sources page](sources.qmd). To cite the tutorial, use the
+[citation file](https://github.com/osgeoid/scientific-figures/blob/main/CITATION.cff) of the repository.

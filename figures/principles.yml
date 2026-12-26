@@ -1,0 +1,252 @@
+# The design principles every figure's reasons file refers to (D-numbers). IDs never change once used.
+#
+# statement: the principle, worded to say no more than its sources support.
+# ledger:    the rows that back it. figures/check_figure.py accepts a principle in a reasons file only if
+#            at least one of its rows is CITED or MEASURED; principles resting on VERIFY rows alone wait.
+# chapter:   where it is taught in full (just in time: the first chapter whose figure needs it).
+# test:      the automatic test in figures/figkit/check.py that measures it on a figure, if there is one.
+# theme:     for Appendix A, which lists the principles by theme.
+
+principles:
+  # Perception and form
+  - id: D1
+    theme: perception
+    statement: "Encode the key comparison as position on a common scale; length and angle are judged less accurately, and area less accurately still"
+    ledger: [L14, L15]
+    chapter: 4
+  - id: D2
+    theme: perception
+    statement: "Choose the visual variable (position, size, lightness, texture, colour, orientation, shape) whose properties match the data"
+    ledger: [L16]
+    chapter: 4
+  - id: D3
+    theme: perception
+    statement: "Small multiples let the eye compare panels side by side; for analysis they were faster and more accurate than animation"
+    ledger: [L19, L17, L18]
+    chapter: 6
+  - id: D4
+    theme: perception
+    statement: "A single pre-attentive feature (colour, size, orientation) makes one element stand out; use it for the message only"
+    ledger: [L20, L21]
+    chapter: 4
+  - id: D5
+    theme: perception
+    statement: "Proximity and similarity decide what readers see as belonging together; enclosure waits for a source"
+    ledger: [L22, L23]
+    chapter: 4
+  - id: D6
+    theme: perception
+    statement: "Choose the aspect ratio so that the slopes that matter average about 45 degrees"
+    ledger: [L24, L25]
+    chapter: 4
+  - id: D7
+    theme: perception
+    statement: "Readers underestimate differences between area-scaled circles: correct the scaling or show reference circles"
+    ledger: [L26, L27]
+    chapter: 6
+  - id: D8
+    theme: perception
+    statement: "Show the data, not only a summary, especially for small samples"
+    ledger: [L28, L29]
+    chapter: 4
+  - id: D9
+    theme: perception
+    statement: "Bars and filled areas start at zero (at 1 on a log scale); dots and lines may use an axis cropped to the data"
+    ledger: [L31, L30]
+    chapter: 4
+    test: bar_baseline
+  - id: D10
+    theme: perception
+    statement: "Do not put two variables on twin y axes (either range is arbitrary, so the lines can be made to cross or correlate at will: a design argument, not an experimental result); never superimpose a zoomed scale on its context"
+    ledger: [L33]
+    chapter: 7
+  - id: D11
+    theme: perception
+    statement: "Use a log scale for multiplicative data and ratios, and label the axis with the variable, not its log"
+    ledger: [L32]
+    chapter: 7
+  - id: D12
+    theme: perception
+    statement: "Remove ink that carries no information, but treat minimalism as a default, not a law"
+    ledger: [L34, L17]
+    chapter: 4
+
+  # Colour
+  - id: D13
+    theme: colour
+    statement: "Equal steps in the data should give equal steps in perceived lightness (CIELAB L*)"
+    ledger: [L35, L36]
+    chapter: 3
+    test: cmap_kind
+  - id: D14
+    theme: colour
+    statement: "Do not use rainbow or jet: their lightness rises and falls, which creates boundaries that are not in the data, and spectral order carries no inherent magnitude"
+    ledger: [L35, L38, L39, L43, L37]
+    chapter: 3
+    test: cmap_kind
+  - id: D15
+    theme: colour
+    statement: "The colour scheme follows the data type: sequential for ordered magnitudes, diverging around a meaningful midpoint, cyclic for directions and phases, qualitative for categories"
+    ledger: [L42, L43, L46, L41]
+    chapter: 6
+    test: cmap_kind
+  - id: D16
+    theme: colour
+    statement: "On a light background, darker means more; avoid colour maps that look like changing opacity"
+    ledger: [L44]
+    chapter: 6
+  - id: D17
+    theme: colour
+    statement: "Centre a diverging map on a value that means something, with mirrored lightness in its two arms"
+    ledger: [L42, L43, L45]
+    chapter: 8
+    test: cmap_kind
+  - id: D18
+    theme: colour
+    statement: "ColorBrewer schemes are chosen by data type and number of classes and flagged for colour vision deficiency, print and photocopying"
+    ledger: [L46, L47]
+    chapter: 6
+  - id: D19
+    theme: colour
+    statement: "Make every figure readable with a colour vision deficiency: about 8% of men of European ancestry, 4-6.5% of Chinese and Japanese men, and in Indonesia 3.78% of boys in a Bali study and 5.97% of children in a Jakarta study"
+    ledger: [L35, L48, L49, L50]
+    chapter: 3
+    test: cvd
+  - id: D20
+    theme: colour
+    statement: "Encode categories redundantly (colour and shape or line style), with a palette safe for colour vision deficiency"
+    ledger: [L4, L51, L52]
+    chapter: 8
+  - id: D21
+    theme: colour
+    statement: "Follow a convention readers know, such as class thresholds they already use, unless it breaks D13 to D17, and say why"
+    ledger: [L55, L56, L57]
+    chapter: 6
+
+  # Classes
+  - id: D22
+    theme: classes
+    statement: "Use few classes: ColorBrewer offers 3 to 9 for sequential and 3 to 11 for diverging schemes"
+    ledger: [L46, L47, L58]
+    chapter: 6
+  - id: D23
+    theme: classes
+    statement: "Decide between a classed map (values can be looked up) and an unclassed one (the full gradient)"
+    ledger: [L59, L60]
+    chapter: 6
+  - id: D24
+    theme: classes
+    statement: "Choose the class breaks for the purpose: thresholds readers know (BMKG), quantiles for maps compared in series (they beat natural breaks)"
+    ledger: [L55, L62, L61]
+    chapter: 6
+  - id: D25
+    theme: classes
+    statement: "Maps that are compared share one legend and one set of breaks; in a set of figures read together, a colour keeps one meaning"
+    ledger: [L62]
+    chapter: 6
+  - id: D26
+    theme: classes
+    statement: "Set the bin width of a histogram from the data (Freedman-Diaconis or Scott), not by default"
+    ledger: [L63, L65, L64]
+    chapter: 5
+
+  # Maps
+  - id: D27
+    theme: maps
+    statement: "Choose the projection for the property the map needs: equal area for totals and densities, conformal for shapes and directions"
+    ledger: [L66]
+    chapter: 6
+  - id: D28
+    theme: maps
+    statement: "On Mercator the scale factor is sec(latitude) and the area factor its square, so near the equator the distortion is small"
+    ledger: [L66, L67]
+    chapter: 6
+  - id: D29
+    theme: maps
+    statement: "Light shaded relief from the north-north-west (337.5 degrees), which readers judged more accurately than the usual north-west"
+    ledger: [L68, L69, L70]
+    chapter: 19
+  - id: D30
+    theme: maps
+    statement: "3D must earn its place: a static 3D view draws each direction at its own scale and puts points of very different depth at one spot on the page; 3D pie charts were read less accurately and 3D bar charts more slowly. Check whether 2D views show the pattern first"
+    ledger: [L71, L73, L144, L72]
+    chapter: 21
+  - id: D31
+    theme: maps
+    statement: "A map shows its scale, north arrow, coordinate reference system, data sources and legend, and its latitude and longitude"
+    ledger: [L10, L12, L58]
+    chapter: 6
+
+  # Type, layout, output
+  - id: D32
+    theme: layout
+    statement: "Design at the final size for the medium: the journal's column width, not the screen"
+    ledger: [L87, L3, L7, L11]
+    chapter: 1
+    test: width
+  - id: D33
+    theme: layout
+    statement: "Keep all text at or above the journal's minimum size, in one sans-serif family"
+    ledger: [L3, L5, L7, L9]
+    chapter: 1
+    test: min_font
+  - id: D34
+    theme: layout
+    statement: "Save lines and text as vector graphics with the fonts embedded; raster only for images, at the journal's resolution"
+    ledger: [L3, L4, L7, L9, L11]
+    chapter: 2
+    test: fonts_embedded
+  - id: D35
+    theme: layout
+    statement: "Label panels in the journal's style (a, or (a)), in the same place on every panel"
+    ledger: [L3, L6, L9, L10, L88]
+    chapter: 2
+  - id: D36
+    theme: layout
+    statement: "Every figure has a caption: what it shows, how it was made, and what the reader should see"
+    ledger: [L87]
+    chapter: 1
+  - id: D41
+    theme: layout
+    statement: "Keep lines at or above the journal's minimum width"
+    ledger: [L3, L6, L7]
+    chapter: 2
+    test: min_line
+  - id: D42
+    theme: layout
+    statement: "Give text enough contrast with its background (WCAG: 4.5:1 for text, 3:1 for graphical parts; written for screens, used here as a guide for print)"
+    ledger: [L54]
+    chapter: 3
+    test: contrast
+
+  # Statistics on the figure
+  - id: D37
+    theme: statistics
+    statement: "Show the uncertainty of what is plotted, in a form chosen for the reader's task"
+    ledger: [L74]
+    chapter: 9
+  - id: D38
+    theme: statistics
+    statement: "Do not stipple every locally significant grid point: control the false discovery rate (about twice the field significance level, a choice that can be too lenient when the signal covers most of the map)"
+    ledger: [L75, L76]
+    chapter: 9
+  - id: D39
+    theme: statistics
+    statement: "State the reference period of every anomaly: 1991-2020 for the current climate, 1961-1990 for long-term change, 1850-1900 for the Paris targets"
+    ledger: [L77, L78]
+    chapter: 6
+  - id: D40
+    theme: statistics
+    statement: "Day of year, month, phase and direction are circular: average them as unit vectors (mean direction and resultant length R), not arithmetically, and show them on displays that wrap around"
+    ledger: [L111, L114, L79, L80]
+    chapter: 12
+  - id: D43
+    theme: perception
+    statement: "To compare many distributions along an ordered variable, stagger their density curves (a ridgeline plot); draw densities rather than histograms, and say that the curves have no own axis"
+    ledger: [L112]
+    chapter: 13
+  - id: D44
+    theme: perception
+    statement: "Draw a depth section at vertical exaggeration 1 when its angles matter, because exaggeration E turns a true dip d into atan(E tan d) on the page; when E is not 1, state it on the figure"
+    ledger: [L143]
+    chapter: 20

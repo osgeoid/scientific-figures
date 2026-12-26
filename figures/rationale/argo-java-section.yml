@@ -1,0 +1,45 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: argo-java-section
+chapter: 11
+kind: chart
+question: "How does the temperature of the upper ocean south of Java change between the wet and the dry season?"
+message: "In July-September the 20 C isotherm rises from about 180 dbar at 17-21 S to about 90 dbar off Java, about 40 dbar shallower near the coast than in December-February."
+caption: >
+  (a) Positions of 4570 Argo profiles, 2020-2024 (dots), in the box 105-115 E, 25-8 S used for the sections.
+  (b, c) Median temperature in 1-degree latitude bands and 10 dbar levels for December-February and
+  July-September, pressure increasing downwards; bars give the number of profiles per band. Black line: the
+  20 C isotherm. Vertical exaggeration about 5800 times. Profiles per year fall from 1357 in 2020 to 576 in 2024.
+  Data: International Argo Program, doi:10.17882/42182. Colours: ColorBrewer YlOrRd, nine classes.
+data:
+  - what: "Argo temperature profiles, adjusted values with quality flag 1, interpolated to 10 dbar levels by data/make_argo_java_section.py"
+    ledger: [L108]
+  - what: "Band medians, profile counts, the 20 C isotherm and the vertical exaggeration, computed in Chapter 11"
+    measured: "Chapter 11, sections 2 and 3"
+decisions:
+  - aspect: form
+    choice: "a latitude-pressure section of band medians, with bars of profile counts above each panel"
+    why: "Scattered profiles become columns of 1-degree bands, about 70 profiles each per season; the counts show how much evidence stands behind each column, and bands with fewer than 10 would be left blank"
+    principles: [D8, D9]
+  - aspect: axes
+    choice: "pressure in dbar increasing downwards, 0 to 400; latitude 25 S to 8 S with Java to the right; the vertical exaggeration stated in the caption"
+    why: "The page matches the water, surface at the top (a design argument, no source cited); pressure is what was measured, within about one percent of depth in metres on an assumed density of 1025 kg/m3; a section stretches the vertical thousands of times, which the reader cannot see without being told"
+    principles: [D36]
+  - aspect: colour
+    choice: "ColorBrewer YlOrRd, nine colours: 2 C classes from 14 to 28 C with open classes below and above, the same scheme as sea surface temperature in Chapter 10"
+    why: "Temperature is an ordered magnitude without a special middle, so a sequential scheme, darker for warmer; the same variable keeps the same scheme across the figure set"
+    principles: [D13, D15, D16, D18]
+    ledger: [L43, L47]
+  - aspect: layout
+    choice: "double column, 180 x 95 mm: locator map, then the two seasons side by side with one legend"
+    why: "The seasons are compared, so they share classes and a legend; the map shows where the profiles are and how thinly the strip off Java is sampled"
+    principles: [D25, D3, D31, D32, D35]
+alternatives:
+  - form: "a smooth contoured section interpolated between profiles"
+    why: "Smoothing fills the thinly sampled strip off Java with values the floats did not measure, and hides how many profiles stand behind each part"
+    principles: [D8]
+  - form: "all twelve months together"
+    why: "The question is a seasonal change; a yearly section averages it away"
+    principles: [D3]
+colour_maps:
+  - {name: cb-YlOrRd-9, kind: sequential, principles: [D13, D15]}
+layout: {journal: house, width: double, height_mm: 95}

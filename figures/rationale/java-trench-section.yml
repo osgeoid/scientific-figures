@@ -1,0 +1,92 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: java-trench-section
+chapter: 20
+kind: map
+question: "Where do earthquakes happen beneath Java, and how should a section across the trench be drawn?"
+message: "Earthquakes beneath Java follow the Slab2 surface from the trench down to about 200 km, and again 480 to 660 km down about 500 km from the trench; the two flat lines at 10 and 33 km are default depths, not layers."
+caption: >
+  (a) Epicentres of the USGS ComCat catalogue, magnitude 4.5 and above, 1903-2025, coloured by the USGS depth zones
+  (ColorBrewer YlOrRd, 3 classes), sized by magnitude; open circles: depth 10 or 33 km, the default depths named by
+  USGS. Lines: Slab2 depth contours every 100 km. Dashed: the 300 km swath of panel b; solid: the section line,
+  marked every 100 km from the trench. Grey relief from ETOPO1, light from 337.5 degrees. Plate Carree projection.
+  (b) Earthquakes in the swath against distance from the trench (azimuthal equidistant projection centred on the
+  trench at 110 E) and depth, at true scale; black line: Slab2 under the section line. Above: relief along the line,
+  height exaggerated 15 times. (c) Depths from 0 to 150 km in 1 km bins; black outline: 5.5 km bins
+  (Freedman-Diaconis). Data: U.S. Geological Survey.
+data:
+  - what: "USGS ComCat earthquake catalogue, 104-117 E, 13-2 S, M 4.5 and above, subset by data/make_java_quakes.py"
+    ledger: [L137, L136]
+  - what: "Slab2 depth of the Sumatra-Java slab, subset by data/make_java_quakes.py"
+    ledger: [L141, L140, L136]
+  - what: "ETOPO1 relief (Chapter 19) and the Natural Earth coastline"
+    ledger: [L133, L134, L96]
+  - what: "Trench direction, swath counts, default-depth spikes, Freedman-Diaconis width, slab dips and depths below the slab, computed in Chapter 20"
+    measured: "Chapter 20, sections 1 to 3"
+decisions:
+  - aspect: form
+    choice: "a map and a depth section along a line across the trench, with the same distances marked on both, and a histogram of depths"
+    why: "The map shows where the earthquakes are, the section how deep along the slab; the histogram shows why two flat lines appear in the section"
+    principles: [D44, D2]
+    ledger: [L138]
+  - aspect: section scale
+    choice: "the section at vertical exaggeration 1, stated in the panel; the relief strip above it exaggerated 15 times, stated"
+    why: "Exaggeration E draws a true dip d at atan(E tan d): the slab's 44.6 degrees would look like 78.5 at E = 5. The section is as deep as it is wide, so it needs no exaggeration; relief of a few km over 700 km does, and says so"
+    principles: [D44]
+    ledger: [L143]
+  - aspect: colour
+    choice: "ColorBrewer YlOrRd in three classes, darker for deeper, on the map and repeated in the section; grey relief underneath"
+    why: "On a map the plane is taken by geography, so depth needs an ordered variable of the mark: value (lightness) is ordered, hue is not; in the section depth is position, and the colours repeat only to link the panels; YlOrRd is flagged colour-blind safe at every class count; grey relief leaves colour to the data"
+    principles: [D2, D16, D15, D13, D19]
+    ledger: [L16, L47]
+  - aspect: classes
+    choice: "0-70, 70-300 and 300-700 km"
+    why: "The depth zones USGS uses, which also separate the shallow band, the slab under Java and the deep cluster in this swath"
+    principles: [D21, D24, D23, D22]
+    ledger: [L138]
+  - aspect: size
+    choice: "magnitude in three size classes, 4.5-5.4, 5.5-6.4 and 6.5 and above"
+    why: "Size is the one quantitative retinal variable, but magnitudes are not read from areas; three classes let the large events be found"
+    principles: [D2, D22]
+    ledger: [L16]
+  - aspect: uncertainty
+    choice: "earthquakes at 10 or 33 km drawn as open grey circles; the Slab2 line stops where the model stops; a 1 km histogram shows the spikes"
+    why: "USGS names 33 km as a common default depth and 10 km as another, set when the depth cannot be resolved; drawn as measured, they make two false layers. Slab2 has no value outside its clipping mask"
+    principles: [D37, D20, D26]
+    ledger: [L139, L140, L74]
+  - aspect: legend
+    choice: "one legend, inside the empty lower left of the section, for depth zones, open circles, magnitude sizes and the Slab2 line"
+    why: "Map and section share the same colours and sizes, so one legend serves both"
+    principles: [D25]
+  - aspect: projection
+    choice: "map: Plate Carree as in the earlier maps; section: azimuthal equidistant centred on the trench at 110 E, axes turned to the trench direction"
+    why: "The series' maps stay comparable, with distortion measured at a few percent in Chapter 6; on the azimuthal equidistant projection every distance from the centre is true, which is what a section measures"
+    principles: [D27, D28]
+    ledger: [L66]
+  - aspect: map elements
+    choice: "latitude and longitude, a 200 km scale bar, a north arrow, coastline, contour labels away from the dense data, distance labels on white boxes"
+    why: "A map shows where it is and at what scale; labels over the relief need a light ground"
+    principles: [D31, D42]
+  - aspect: layout
+    choice: "double column, 180 x 118 mm; map and histogram on the left, the section with its relief strip on the right; panels placed in mm so the section keeps true scale"
+    why: "The section must be as tall as it is wide; the map is square at these latitudes; the histogram fits under the map"
+    principles: [D32, D35]
+alternatives:
+  - form: "the same section with depth exaggerated five times to fill a wide, short panel"
+    why: "The slab's 45 degree middle part would be drawn at about 79 degrees"
+    principles: [D44]
+    ledger: [L143]
+  - form: "depth coloured with a rainbow of hues on the map"
+    why: "Hue has no order, and rainbow maps change lightness unevenly"
+    principles: [D2, D14]
+    ledger: [L16]
+  - form: "every earthquake drawn the same way, whatever its depth source"
+    why: "The default depths would read as two thin layers of earthquakes"
+    principles: [D37]
+    ledger: [L139]
+  - form: "a 3D scatter of the earthquakes"
+    why: "Perspective hides points behind others and foreshortens depth; left to the next chapter to test"
+    principles: [D30]
+colour_maps:
+  - {name: cb-YlOrRd-3, kind: sequential, principles: [D13, D15]}
+  - {name: gray, kind: sequential, principles: [D13, D29]}
+layout: {journal: house, width: double, height_mm: 118}

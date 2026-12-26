@@ -1,0 +1,69 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: java-basin-lag
+chapter: 16
+kind: map
+question: "How many days after rain do the rivers of Java answer, and does the delay grow with basin size?"
+message: "In the 15 basins where the modelled river matches the expected one, discharge answers rain within 0 to 3 days, after one day in the smaller basins and two or three in the largest; for 17 basins the Flood API returned another river."
+caption: >
+  (a) Level-7 HydroBASINS units on Java (coastal strips left out), coloured by the lag in days at which daily
+  anomalies of CHIRPS v3 rain over the upstream area and of GloFAS v4 discharge at the outlet correlate most,
+  2010-2019; hatched: units whose GloFAS mean discharge is not within a factor of 2 of HydroRIVERS. Outlines
+  simplified. (b) GloFAS mean discharge returned by the Open-Meteo Flood API against HydroRIVERS long-term mean
+  discharge (WaterGAP, 1971-2000) for each unit; line of equality and a band of a factor of 2. (c) Lag against
+  upstream area for the 15 matched units. HydroSHEDS data (c) WWF, used under licence.
+data:
+  - what: "HydroBASINS v1c level 7 and HydroRIVERS v1.0, subset by data/make_java_basins.py"
+    ledger: [L118, L119]
+  - what: "CHIRPS v3 daily rain over each upstream area, made by data/make_java_basins.py"
+    ledger: [L89, L91]
+  - what: "GloFAS v4 reanalysis discharge via the Open-Meteo Flood API, made by data/make_java_basins.py"
+    ledger: [L115, L116, L117]
+  - what: "Coastline, Natural Earth"
+    ledger: [L96]
+  - what: "Discharge ratios, lags, correlations and the rank correlation, computed in Chapter 16"
+    measured: "Chapter 16, sections 1 and 2"
+decisions:
+  - aspect: form
+    choice: "a map of the basin units coloured by lag, with two panels below: the check of the modelled discharge, and lag against basin size"
+    why: "The map answers where; the check shows why half the units are excluded; the scatter shows the trend with size that the map only suggests"
+    principles: [D8, D1]
+  - aspect: classes
+    choice: "four classes, one per lag value 0, 1, 2 and 3 days"
+    why: "The lag takes only whole days and only four values; one class per value keeps every value readable from the legend"
+    principles: [D22, D23]
+  - aspect: colour
+    choice: "ColorBrewer Purples with 4 classes, light for a short lag and dark for a long one; failed units white with a grey hatch (#767676) and their own legend entry; in panels b and c matched units dark purple (#6a51a3), failed ones open grey circles"
+    why: "The lag is an ordered magnitude, so a sequential scheme, flagged colour-blind safe at every class count; not YlGnBu, which stands for rainfall in Chapter 6, because in one set of figures a scheme keeps one meaning; a hatch marks the failures by texture, not by a colour that could be read as a lag value or as missing land"
+    principles: [D15, D16, D18, D20, D42, D25]
+    ledger: [L47, L4, L51]
+  - aspect: axes
+    choice: "panel b: both discharges on logarithmic axes from 0.5 to 1000 m3/s, with the line of equality and a factor-2 band; panel c: upstream area on a logarithmic axis, lag in whole days"
+    why: "Discharge and area are compared by ratio and span more than a factor of 30; a wrong river is off by a factor, which a log axis shows as a distance"
+    principles: [D11]
+    ledger: [L32]
+  - aspect: projection
+    choice: "Plate Carree (equirectangular), the same as the earlier maps of Indonesia and Java"
+    why: "Over Indonesia's latitudes the scale and area distortion of the cylindrical projections was measured in Chapter 6 at a few percent; Java at 6-9 S is inside that range, and the maps of the series stay comparable"
+    principles: [D27, D28]
+    ledger: [L66]
+  - aspect: map elements
+    choice: "latitude and longitude labels, 100 km scale bar, north arrow, coastline"
+    why: "A map shows where it is and at what scale"
+    principles: [D31]
+  - aspect: layout
+    choice: "double column, 180 x 120 mm; the map across the top, the two scatters side by side below; panels lettered"
+    why: "Java is about three times wider than it is tall, so the map takes the full width"
+    principles: [D32, D35]
+alternatives:
+  - form: "colour all 32 units, using the lag computed from whatever river the API returned"
+    why: "For 17 units that would map the delay of a small stream, or of another river, as if it were the basin's"
+    principles: [D8]
+  - form: "leave the failed units blank"
+    why: "Blank reads as no data or as no river, and hides that the units were tested and failed"
+    principles: [D20]
+  - form: "an unclassed colour scale for the lag"
+    why: "With four whole-day values a continuous scale adds no information and makes the values harder to look up"
+    principles: [D23]
+colour_maps:
+  - {name: cb-Purples-4, kind: sequential, principles: [D13, D15]}
+layout: {journal: house, width: double, height_mm: 120}

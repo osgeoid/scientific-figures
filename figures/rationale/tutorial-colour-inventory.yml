@@ -1,0 +1,41 @@
+id: tutorial-colour-inventory
+chapter: 22
+kind: diagram
+question: "Which colours carry more than one meaning when every data figure of the tutorial is read as one set?"
+message: "Six meanings are all drawn in overlapping blues, sea temperature and earthquake depth share YlOrRd, and landslides and the height of the land share an orange; only rain departure, discharge and lag have colours of their own."
+caption: >
+  The fourteen meanings carried by colour in the nineteen data figures of Chapters 4 to 21, with the colours drawn for
+  each (colour schemes in class order, then single colours, darkest first) and the chapters that draw them, read from
+  the saved PDFs and audits by figkit.figset; greys and black (CIELAB chroma below 5) are left out. The matrix marks
+  pairs of meanings drawn alike: filled, the same colour scheme or colours less than 5 CIE76 units apart; open, 5 to
+  10 units, the house minimum for colours that must be told apart. Rows are ordered by hand.
+data:
+  - what: "colours drawn in the 19 data figures, from their saved PDFs and audits in figures/out, and their meanings from figures/sets/meanings.yml"
+    measured: "Chapter 22, section 4 (figkit.figset.inventory and conflicts)"
+    ledger: [L145]
+decisions:
+  - aspect: form
+    choice: "a table drawn as a figure: one row per meaning with its swatches and chapters, and a symmetric matrix of the pairs drawn alike"
+    why: "The question is which meanings look alike, so the colours must be seen, not named; rows can be compared down the page, and the matrix shows every pair at once without lines crossing"
+    principles: [D25]
+  - aspect: colour
+    choice: "swatches as plain rectangles in the colours under test; every other mark black or grey #767676; the two levels of the matrix as filled and open dots"
+    why: "The swatches are the data, so the colour tests for marks do not apply to them; the levels differ by fill, not by hue, and every line keeps at least 3:1 contrast with the page"
+    principles: [D20, D42]
+  - aspect: layout
+    choice: "double column, 180 x 89 mm, laid out on a millimetre grid with one axes over the whole page; no panel labels for a single panel"
+    why: "The rows need the full width for the label, up to sixteen swatches, the chapters and the matrix; a fixed grid keeps every row the same height"
+    principles: [D32, D33]
+  - aspect: order
+    choice: "rows ordered by hand so that meanings drawn alike sit together, blues first"
+    why: "Grouping puts the dense block of the matrix in one corner, where it reads as one finding; the order is stated in the caption as a choice"
+    principles: [D25]
+alternatives:
+  - form: "an arc diagram joining the rows drawn alike"
+    why: "With nineteen pairs the arcs from the rain row overlap and are hard to follow; the matrix shows each pair in its own cell"
+    principles: [D25]
+  - form: "the conflict list printed as text only"
+    why: "It names the colours without showing them; the reader cannot see how alike the blues are"
+    principles: [D25]
+colour_maps: []
+layout: {journal: house, width: double, height_mm: 89}

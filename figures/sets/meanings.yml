@@ -1,0 +1,48 @@
+# What each colour map and each colour (greys and black aside) means in each figure, written once per figure.
+# Read by figkit.figset (Chapter 22). Keys are colour map names as figkit draws them, or hex colours.
+# Two entries mean the same thing only if their text is the same, so keep the wording identical.
+seasonal-cycle: {}
+monsoon-twelve-maps:
+  cb-YlGnBu-9: rain
+enso-iod-indices:
+  "#b2182b": "temperature departure: red warmer, blue cooler"
+  "#2166ac": "temperature departure: red warmer, blue cooler"
+enso-composites:
+  cb-BrBG-7: "rain departure: brown drier, green wetter"
+son-correlation-maps:
+  cb-BrBG-10: "rain departure: brown drier, green wetter"
+sst-hovmoller:
+  cb-YlOrRd-9: sea temperature
+  cb-RdBu-10_r: "temperature departure: red warmer, blue cooler"
+argo-java-section:
+  cb-YlOrRd-9: sea temperature
+  "#2166ac": Argo profile positions
+mjo-phase:
+  "#2166ac": MJO days
+rx1day-ridgeline:
+  "#4292c6": rain
+  "#08306b": rain
+wet-season-timing:
+  twilight: month at the centre of the wet season
+  cb-Blues-9: how concentrated the wet season is
+chirps-agera5-monthly: {}
+daily-rain-bins: {}
+solo-hydrograph:
+  "#0072b2": rain
+  "#009e73": river discharge
+java-basin-lag:
+  cb-Purples-4: lag of discharge after rain
+java-landslide-threshold:
+  "#08306b": rain
+  "#084a91": rain
+  "#2070b4": rain
+  "#4a98c9": rain
+landslide-days-among-all-days:
+  "#d55e00": landslides
+java-relief:
+  cb-YlOrBr-9: height of the land
+  cb-Blues-9_r: depth of the sea
+java-trench-section:
+  cb-YlOrRd-3: earthquake depth
+java-slab-sections:
+  cb-YlOrRd-3: earthquake depth

@@ -1,0 +1,38 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: kovesi-test-image
+chapter: 3
+kind: image
+question: "Does a colour map show a small feature equally well everywhere along its range?"
+message: "The same wave changes lightness by about the same amount all along viridis, but strongly in parts of jet and hardly at all in its cyan-green middle."
+caption: >
+  A test field after Kovesi (2015): a ramp rising from left to right, with a sine wave added whose
+  amplitude grows from zero at the bottom edge to 5% of the ramp's range at the top. Drawn with
+  (a) jet and (b) viridis. A colour map that is uniform in lightness shows the wave equally at
+  every point along the ramp.
+data:
+  - what: "a synthetic field, made in Chapter 3: ramp from 0 to 1, plus a sine wave of 32 cycles whose amplitude rises linearly from 0 to 0.05; the L* swing of each cycle measured along its top row"
+    measured: "Chapter 3, section 3"
+  - what: "the design of the test image: a sine wave on a ramp, with amplitude growing from zero at one edge"
+    ledger: [L36]
+decisions:
+  - aspect: form
+    choice: "an image of a test field with features of known size and position"
+    why: "In real data a feature the colour map hides cannot be seen to be missing; in a test field every feature is known, so any that disappear are the colour map's doing"
+    principles: [D13]
+    ledger: [L36]
+  - aspect: colour
+    choice: "the same field in jet (counterexample) and viridis, with the same value range"
+    why: "One field, two maps: any difference between the panels comes from the colour map alone"
+    principles: [D13, D14]
+  - aspect: layout
+    choice: "two panels side by side, double column, 180 x 50 mm, labelled a and b; no colour bar, since the field has no units"
+    why: "Side by side at the printed width, readers compare the same row of both panels directly"
+    principles: [D3, D32, D35]
+alternatives:
+  - form: "a real dataset, such as monthly rainfall"
+    why: "Its true features are unknown, so the figure could not show which ones a colour map hides; real data come in Part II"
+    principles: [D13]
+colour_maps:
+  - {name: jet, kind: sequential, counterexample: true, principles: [D14]}
+  - {name: viridis, kind: sequential, principles: [D13]}
+layout: {journal: house, width: double, height_mm: 50}

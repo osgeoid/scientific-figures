@@ -1,0 +1,55 @@
+# Reasons file: see figures/rationale/lightness-profiles.yml for the layout of these files.
+id: java-slab-3d
+chapter: 21
+kind: chart
+question: "Does a static 3D view show the earthquakes beneath Java better than 2D sections?"
+message: "A 3D view shows the overall shape of the slab, but each direction has its own scale on the page and 42% of the earthquakes sit within 1 mm of one more than 100 km away in depth; the view that removes that ambiguity squeezes the across-trench axis to a third."
+caption: >
+  The same earthquakes in two static 3D views, orthographic projection, box at true proportions: 1400 km along the
+  trench, 800 km across it, 700 km deep. (a) Elevation 25 degrees, azimuth -60. (b) Elevation 15 degrees, azimuth
+  -100, looking nearly along the trench. Colour: USGS depth zones 0-70, 70-300 and 300-700 km (ColorBrewer YlOrRd,
+  3 classes); grey dots on the floor: epicentres. USGS ComCat, magnitude 4.5 and above, 1903-2025. Data: U.S.
+  Geological Survey.
+data:
+  - what: "USGS ComCat earthquake catalogue, subset by data/make_java_quakes.py"
+    ledger: [L137, L136]
+  - what: "Lengths of 100 km on the page and the share of earthquakes with a near neighbour far away in depth, measured in Chapter 21"
+    ledger: [L144]
+decisions:
+  - aspect: form
+    choice: "two static 3D views of the same box, from two directions"
+    why: "Shown so the reader can see what a 3D view gives (an overview of the shape) and what it costs (distance and depth cannot be read); the two directions show that turning the box trades one distortion for another"
+    principles: [D30]
+    ledger: [L73, L144, L71]
+  - aspect: projection
+    choice: "orthographic projection, box at true proportions, shadows of the epicentres on the floor"
+    why: "The best static 3D view the review describes: orthogonal projection keeps sizes comparable across the scene, and shadows on a base plane show the map positions; rejecting a weaker view would prove nothing"
+    principles: [D30]
+    ledger: [L73]
+  - aspect: axes
+    choice: "along the trench -700 to 700 km, from the trench -100 to 700 km, depth 0 to 700 km, all in km, the box in those proportions"
+    why: "The same ranges as the sections, so the two figures show the same points; true proportions are the fairest 3D box, and the measurement shows the page still draws 100 km at a different length in each direction"
+    principles: [D30, D44]
+    ledger: [L144]
+  - aspect: colour
+    choice: "ColorBrewer YlOrRd in the three USGS depth zones, as in Chapter 20; depthshade off"
+    why: "The same encoding as the chapter's other figures, so the two can be compared; matplotlib's depth shading would change the class colours with distance from the viewer"
+    principles: [D2, D16, D21]
+    ledger: [L16, L47, L138]
+  - aspect: layout
+    choice: "double column, 180 x 80 mm, two panels labelled a and b"
+    why: "Designed at printed width; the measurements in the chapter are taken on this layout"
+    principles: [D32, D35]
+alternatives:
+  - form: "seven true-scale 2D sections along the trench with a key map (the chapter's main figure, java-slab-sections)"
+    why: "Every position on the page means one distance and one depth, so the change of the slab along the island can be read and measured"
+    principles: [D3, D44, D30]
+    ledger: [L143, L144]
+  - form: "a rotating 3D view"
+    why: "Rotation recovers depth and uncovers hidden points, so it can earn its place on a screen; a journal figure does not move"
+    principles: [D30]
+    ledger: [L73]
+colour_maps:
+  - name: cb-YlOrRd-3
+    kind: sequential
+layout: {journal: house, width: double, height_mm: 80}
